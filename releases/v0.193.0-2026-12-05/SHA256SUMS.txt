@@ -1,0 +1,8 @@
+ddd7d494e7722fef4f26a20765fc7fe401ea56cb56f7f1d1794f00de11ea6c32  minimal-studio-go.cdx.json
+efd745132ec0b6721298fb087162fc94bbbd6f581673dda932820bd95fd2fdb9  minimal-studio-npm.cdx.json
+9ef06fa60692e174723c3834003dfca93e25bdb630d1e44b41bb5ecb05793a3a  minimal-studio-v0.193.0-2026-12-05-linux-amd64.tar.gz
+b12f4f2b799c6d51fb9778e9c62604302ad9f7da1ef6047e3a9564647ce76b99  minimal-studio-v0.193.0-2026-12-05-linux-arm64.tar.gz
+d0bb827ab275ce534190d0e85e377aadf51dc72b12f2d324115c2208dd145116  minimal-studio-v0.193.0-2026-12-05-mac-amd64.zip
+98aeca1b7de1f418229cd4cef6f1d59b607dd6c63ddd351a989dd4a1ac582f7e  minimal-studio-v0.193.0-2026-12-05-mac-arm64.zip
+b37dbc8f47eeeca36eddcd9f78855056431611ab927d04ddc7c95fe2ceeecc16  minimal-studio-v0.193.0-2026-12-05-web.zip
+d0296154306811caeaa1df74a9dfa57641c1b8384ff193e09f233fca3e68a02c  minimal-studio-v0.193.0-2026-12-05-windows-amd64.zip

@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:9c1b61e0-ebbc-46cd-b2b9-add9ced327ef",
+  "serialNumber": "urn:uuid:80258a7e-a466-496f-b5e3-434ff6c733a5",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-23T16:16:39+05:30",
+    "timestamp": "2026-12-05T21:08:30+05:30",
     "tools": [
       {
         "vendor": "CycloneDX",
@@ -46,11 +46,11 @@
       }
     ],
     "component": {
-      "bom-ref": "pkg:golang/minimal-studio@v0.192.0-2026-11-23?type=module",
+      "bom-ref": "pkg:golang/minimal-studio@v0.193.0-2026-12-05?type=module",
       "type": "application",
       "name": "minimal-studio",
-      "version": "v0.192.0-2026-11-23",
-      "purl": "pkg:golang/minimal-studio@v0.192.0-2026-11-23?goarch=arm64\u0026goos=darwin\u0026type=module",
+      "version": "v0.193.0-2026-12-05",
+      "purl": "pkg:golang/minimal-studio@v0.193.0-2026-12-05?goarch=arm64\u0026goos=darwin\u0026type=module",
       "properties": [
         {
           "name": "cdx:gomod:build:env:CGO_ENABLED",
@@ -278,7 +278,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:golang/minimal-studio@v0.192.0-2026-11-23?type=module",
+      "ref": "pkg:golang/minimal-studio@v0.193.0-2026-12-05?type=module",
       "dependsOn": [
         "pkg:golang/github.com/wailsapp/wails/v2@v2.11.0?type=module",
         "pkg:golang/github.com/zalando/go-keyring@v0.2.8?type=module"
