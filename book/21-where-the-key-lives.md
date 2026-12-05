@@ -2,7 +2,7 @@
 
 Studio reaches the Core with a server key, and the key is the one secret every other chapter used without showing. This chapter says where Studio keeps it, what survives closing the app, and what you must never do with it.
 
-> **Setup.** The workspace of Chapter 5, Studio signed in as `john.doe`. The Mac app, and, where noted, the same page in a browser tab. Home in this chapter's first shot reads eight tables and 32 endpoints, as before Chapters 17 and 18; after them it reads seven and 28. Two shots of the browser section are signed in as `sys:setup`, the provisioner of Chapter 15.
+> **Setup.** The workspace of Chapter 5, Studio signed in as `john.doe`. The Mac app, and, where noted, the same page in a browser tab. Home in this chapter's first shot reads eight tables and 32 endpoints, as before Chapters 17 and 18; after them it reads seven and 28. Two shots of the browser section are signed in as `sys:setup`, the provisioner of Chapter 15. Since v0.192.0 a `sys:` sign-in has no **Home** and no **Settings**, only its list of organizations, so read those two shots as an ordinary user's screens.
 
 ## Where it is kept
 

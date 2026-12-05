@@ -12,7 +12,7 @@ All the steps of this chapter happen in the Studio window.
 
    ![The Auto API page with attendance open: GET for any role, the writes locked.](images/08-01-auto-api.png)
 
-A table the Core indexes for the first time starts this way: anyone with a role may read it over REST, and nobody may write it. Table Governance changes that, table by table, in Chapter 18.
+A table that indexing finds starts this way: anyone with a role may read it over REST, and nobody may write it. A table that a **Schema Changes** run creates and indexes itself starts with every verb locked, **GET** included. Table Governance changes that, table by table, in Chapter 18.
 
 ## Read through the Auto API
 

@@ -12,9 +12,9 @@ All the steps of this chapter happen in the Studio window.
 
    ![Access Tokens with no token yet.](images/17-02-tokens-empty.png)
 
-2. Select **Mint token**. The dialog **Mint an access token** warns "Roles and expiry cannot be changed afterwards. Prefer the fewest roles and a read-only key type." Its **Type** opens on **MCP agent**, and under **May do: create, read** two lines explain the choice: "MCP transport is POST — this type needs Create to work at all." and "The listener also needs the token's owner to be an mcp: user id — the owner is whoever mints it, so mint it signed in as one." **Roles** reads "(yours: admin)", and **Expires in (days)** is 30.
+2. Select **Mint token**. The dialog **Mint an access token** warns "Roles and expiry cannot be changed afterwards. Prefer the fewest roles and a read-only key type." Its **Type** opens on **MCP agent**, and it opens read-only, **May do: read only**, with two notes: "Each tool is held to these letters, so Read is enough for an agent that only reads. Servers older than 0.67.1 also need Create." and "On a deployment that uses an agent prefix, the token's owner must be an mcp: user id. With no prefix, any user works." A field, **For identity (optional)**, can name another agent to receive its first token; leave it empty. **Roles** reads "(yours: admin)", and **Expires in (days)** is 30. The book's token may create and read, so tick **Create**. The shot shows the older dialog, which ticked it by itself.
 
-   ![The Mint dialog, on the MCP agent type with Create and Read.](images/17-03-mint-dialog.png)
+   ![The Mint dialog as v0.189.0 showed it, on the MCP agent type with Create and Read.](images/17-03-mint-dialog.png)
 
 3. Type `book-mcp` as the **Name** and `The book's MCP token` as the **Description**, and select **Mint token**. A dialog shows the token once, in plain text: "Anyone with this string can act as the token until it is deleted. Copy it now into your password manager — Studio keeps it only if you choose Use for MCP."
 
@@ -32,19 +32,19 @@ All the steps of this chapter happen in the Studio window.
 
 The Core serves the same tables to AI agents as tools, over MCP, through a door of its own. Studio's **MCP** page lists the tools that door offers and tries them, with the URL and the token that **Settings → MCP** holds.
 
-1. Select **MCP** in the sidebar, under **SYSTEM**. With no token saved, as in the book's first look, the page shows a red "Connection failed" heading over "No MCP access token. Paste one in Settings › MCP — your administrator mints it, or an mcp: sign-in does." If you saved the token of the section above, step 3 shows what **Connect** answers instead.
+1. Select **MCP** in the sidebar, under **SYSTEM**. With no token saved, as in the book's first look, the page shows a red "Connection failed" heading over "No MCP access token. Paste one in Settings › MCP — your administrator mints it, or you mint one on Access Tokens." (the shot has the older end of the sentence). If you saved the token of the section above, step 3 shows what **Connect** answers instead.
 
    ![The MCP page before any token is saved.](images/17-01-mcp-no-token.png)
 
-2. Open **Settings**, tab **MCP**: "The door the AI assistant uses to read and change your data. One place for its URL, its access token and Test." **MCP server URL** names the door, and the note under it says the URL ends in `/minimal/mcp/rpc/v1`. A default Core serves the door on port 3046; the book's Core serves it on 13146, so type `http://127.0.0.1:13146/minimal/mcp/rpc/v1`. **MCP access token** already holds the token that **Use for MCP** saved, masked; the text under it repeats the rule the Mint dialog stated, names the way a gateway's administrator makes one (on Pitstop, `docker compose run --rm mcp-token --name <you>`, which Chapter 30 describes), and says the desktop app keeps the token in the system keychain until you sign out. Select **Save**.
+2. Open **Settings**, tab **MCP**: "The door the AI assistant uses to read and change your data. One place for its URL, its access token and Test." **MCP server URL** names the door, and the note under it says the URL ends in `/minimal/mcp/rpc/v1`. A default Core serves the door on port 3046; the book's Core serves it on 13146, so type `http://127.0.0.1:13146/minimal/mcp/rpc/v1`. **MCP access token** already holds the token that **Use for MCP** saved, masked; the text under it repeats the rule about the agent prefix, names the way a gateway's administrator makes one (on Pitstop, `docker compose run --rm mcp-token --name <you>`, which Chapter 30 describes), and says the desktop app keeps the token in the system keychain until you sign out (the shot shows older wording). Select **Save**.
 
    ![Settings → MCP with the door's URL and the saved token.](images/17-08-settings-mcp.png)
 
-3. Back on **MCP**, select **Connect**. The door refuses: "HTTP 403: this access token's owner is not an MCP identity: mint the token for an MCP user/persona/profile whose id carries the deployment's MCP prefix", and the page adds the fix: "Sign in with an mcp: user id (for example mcp:agent) and mint the token there — the token's owner is whoever mints it."
+3. Back on **MCP**, select **Connect**. The door refuses: "HTTP 403: this access token's owner is not an MCP identity: mint the token for an MCP user/persona/profile whose id carries the deployment's MCP prefix", and the page adds the fix: "This deployment uses an agent prefix: sign in with an mcp: user id (for example mcp:agent) and mint the token there — the token's owner is whoever mints it." The shot has the older wording of this second line.
 
    ![The door refuses the token minted by john.doe.](images/17-07-mcp-refused.png)
 
-The Mint dialog said so before the mint: the door takes only a token whose owner is an `mcp:` user ID, and a token's owner is whoever minted it. `book-mcp` belongs to `john.doe`, so the door refuses it, active or not. The token that works is minted the same way, signed in with the user ID `mcp:agent`. A URL that names a door the token's Core does not serve fails differently, with a 401 "access token does not resolve to an active, unexpired grant": when that message surprises you, check the URL first.
+The Mint dialog said so before the mint. The book's Core uses an agent prefix, so its door takes only a token whose owner is an `mcp:` user ID; on a deployment with no prefix, any user's token works. A token's owner is whoever minted it, unless **For identity** named another agent. `book-mcp` belongs to `john.doe`, so this door refuses it, active or not. The token that works here is minted the same way, signed in with the user ID `mcp:agent`. A URL that names a door the token's Core does not serve fails differently, with a 401 "access token does not resolve to an active, unexpired grant": when that message surprises you, check the URL first.
 
 ```mermaid
 flowchart LR
@@ -53,13 +53,13 @@ flowchart LR
     T1 -->|REST, with the token's roles| OK2[Served]
 ```
 
-*The MCP door takes only tokens owned by an mcp: identity; the same token is fine elsewhere.*
+*With an agent prefix, the MCP door takes only tokens owned by an mcp: identity; the same token is fine elsewhere.*
 
 ## A token owned by mcp:agent
 
 1. Sign out and return to the sign-in page of Chapter 3: choose **Direct to Core**, type the Core's address, and open **Identity options**. Type `mcp:agent` as the **User ID** and keep the role `admin`. Paste the server key, select **Continue**, and open the workspace as before.
 
-2. On **Access Tokens**, mint a token as above: the **MCP agent** type, `book-mcp-agent` as its name. The list reads **book-mcp-agent**, **MCP agent**, `admin`, "create, read", **active**. Select **Use for MCP on this device**: "Saved to your OS keychain."
+2. On **Access Tokens**, mint a token as above: the **MCP agent** type, **Create** ticked, `book-mcp-agent` as its name. The list reads **book-mcp-agent**, **MCP agent**, `admin`, "create, read", **active**. Select **Use for MCP on this device**: "Saved to your OS keychain."
 
 3. Open **MCP** and select **Connect**. The 403 is a different one now: "HTTP 403: MCP is not enabled for this space; it is switched on per space by the platform". The door has accepted the token's owner and refused the space.
 
@@ -77,7 +77,7 @@ The mcp: sign-in clears the first refusal, and the per-space switch is the secon
 
 On the book's Core the operator switched the door on for `prod`, outside Studio. Select **Connect** again.
 
-1. A message briefly reads "Connected — 115 tools available", and the page shows "115 tools" beside **Reconnect**, and a **Tools (115)** tab. The tools are listed alphabetically, each with its parameter count, a one-line description and **Try**. A search box narrows the list, and the tab **Playground** runs one.
+1. A message briefly reads "Connected — 115 tools available", and the page shows "115 tools" beside **Reconnect**, and a **Tools (115)** tab. The count comes from the Core: 115 on the book's, 116 on Core 0.69.2. The tools are listed alphabetically, each with its parameter count, a one-line description and **Try**. A search box narrows the list, and the tab **Playground** runs one.
 
    ![The MCP page, connected: 115 tools.](images/17-10-mcp-connected.png)
 
@@ -92,6 +92,6 @@ Volume 1, chapter 7 of the Book of Minimal sets out the MCP door and its session
 
 ## Exercises
 
-1. Open the **Mint token** dialog and read the two sentences under **May do** while **Type** is **MCP agent**. Select **Cancel**.
+1. Open the **Mint token** dialog and read the two notes under **May do** while **Type** is **MCP agent**. Select **Cancel**.
 2. On the token's row, select the eye icon. Check that the reveal dialog's last line reads "Studio already holds this token for MCP.", then select **Done**.
 3. On **MCP**, select **Connect** and read the refusal. Check that its first line names the token's owner as the problem, and which page each of its two links opens.

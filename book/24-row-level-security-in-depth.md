@@ -138,7 +138,7 @@ The same table gave three readings:
 2. In **Access** on `audit_note`, select **Clear scope**: "Row scope cleared on acme.audit_note".
 3. Select the **Create**, **Update** and **Delete** switches of the **Table-wide** row. Locking applies at once, with **Undo**.
 4. On the Postgres server, delete the note: `DELETE FROM audit_note WHERE id = 401;`. A count shows 400 notes again, as in Appendix A.
-5. In **Access Tokens**, with the list on "Mine, in this space", select the red bin of `book-rls`: "Whatever uses this token stops working at once. This cannot be undone." Select **Delete**; the list reads "No tokens."
+5. In **Access Tokens**, with the list on "Mine, in this space", select the red bin of `book-rls`: "Whatever uses this token stops working at once. Tokens minted with it are deleted too (Minimal 0.64.1 and later). This cannot be undone." Select **Delete**; the list reads "No tokens."
 
    ![Table Governance after the clean-up: no scope, audit_note at its indexing default, two tables hidden.](images/24-19-governance-restored.png)
 

@@ -12,7 +12,7 @@ A database is registered on a project: the host, the login and the pool that the
 
    ![Databases: the 403 of a project with no schema read roles.](images/16-01-databases-403.png)
 
-The 403 is the Core's design, not a Studio fault: the roles that decide it are the project's schema read roles, which Chapter 15 showed empty. Chapter 15 also grants them.
+The 403 is the Core's design, not a Studio fault: the roles that decide it are the project's schema read roles, which Chapter 15 showed empty. Chapter 15 also grants them. The red panel still points to **Projects → Schema roles**, which a `sys:` sign-in can no longer reach; in v0.193.0 the grant is made on **Provisioning**.
 
 ## After the grant
 
@@ -38,13 +38,13 @@ The password field is the one place the book does not type for you: type it your
 
 ## Create a database
 
-1. Select **Create database**. The dialog reads "Creates it on the server, then registers it on the project. Needs the organization's database create roles." The **Engine** is one of a grid of fourteen, from **PostgreSQL**, **MySQL**, **MariaDB** and **ClickHouse** to **TiDB** and **StarRocks**; a line under the grid says more are on the way and that flat files (CSV, Parquet, JSON) import as tables. Chapter 23 registers all fourteen of these engines on one project.
+1. Select **Create database**. The dialog reads "Creates it on the server, then registers it on the project. Needs the organization's database create roles." The **Engine** is one of a grid of fifteen, from **PostgreSQL**, **MySQL**, **MariaDB** and **ClickHouse** to **TiDB** and **StarRocks** (the shot shows fourteen: **Amazon Aurora MySQL** came later); a line under the grid says more are on the way and that flat files (CSV, Parquet, JSON) import as tables. Chapter 23 registers fourteen of these engines on one project.
 
 2. Two connections are asked for. **Create connection (privileged, used once)** is the login that makes the database and is not kept. **Register connection (kept on the project)** is the login the project will use from then on; select the button **Same host and port as the create connection**, which copies the create host and port into the register fields, when they share a server. Under them, the pool and the timeouts: connect 30 s, idle 60 s, query 60 s, 20 open and 5 idle connections, and an **SSL mode**.
 
    ![Create a database: a privileged login used once, a project login kept.](images/16-03-create-database.png)
 
-3. The dialog needs the organization's create roles, which read **nobody** until a provisioner names one; Chapter 15 shows where. The book gave `admin` the create role, and the drop role for **Drop it**, and put both back afterwards.
+3. The dialog needs the organization's create roles, which read **nobody** until a provisioner names one; Chapter 15 shows where (in v0.193.0 it is **DDL roles** on the provisioner's list of organizations). The book gave `admin` the create role, and the drop role for **Drop it**, and put both back afterwards.
 
 ### Create one
 
@@ -100,7 +100,7 @@ The wizard is not the only way off the project. **Edit connections** removes a c
 
    ![Edit connections with two databases: each can be removed.](images/16-13-edit-connections-two.png)
 
-2. Select **Remove** on Database 2, `book_sandbox`. For `acme`, select **Load current passwords into the rows below**: the field fills, and the row reads "The Core can open this connection." Select **Save connections**: "Connections saved". The project lists one database again, and **Probe** still answers **yes** for `acme`.
+2. Select **Remove** on Database 2, `book_sandbox`. For `acme`, select **Load current passwords into the rows below**: the field fills, and the row reads "The Core can open this connection." Since v0.193.0 a box under the list also offers "Also delete the catalogue of postgres/book_sandbox"; leave it clear, since ticking it deletes the permission templates, locks, visibility and row rules of that database's tables. Select **Save connections**: "Connections saved". The project lists one database again, and **Probe** still answers **yes** for `acme`.
 
 Removing a connection unregisters the database; it does not delete it. The database stays on the server, and with no row on **Databases** it has no red bin, until **Add database** registers it again. Dropped on the server itself instead, it can be refused while the Core still holds a connection to it; the book met this once, with an earlier scratch database of the same name, and ended the Core's last session first.
 

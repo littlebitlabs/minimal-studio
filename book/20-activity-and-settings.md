@@ -8,7 +8,7 @@ Two pages watch over everything the rest of the book did. **Activity** is the re
 
 All the steps of this chapter happen in the Studio window.
 
-1. Select **Activity** in the sidebar, under **SYSTEM**. The **Activity Log** reads "Every call made in the organization, newest first (filter by method to see only changes). Needs a role in project_create_roles." Four counters head the page — **TOTAL CALLS**, **SUCCESSFUL**, **ERRORS** with the error rate, and **AVG LATENCY** — over the rows of this page. Each row is one call: its method, status, path, user, latency, a type tag, **custom** or **system**, and the time. The two 417 rows at the top are Chapter 9's calls for a version that does not exist.
+1. Select **Activity** in the sidebar, under **SYSTEM**. The **Activity Log** reads "Every call made in the organization, newest first (filter by method to see only changes). Needs a role in project_create_roles." Four counters head the page — **TOTAL CALLS**, **SUCCESSFUL**, **ERRORS** with the error rate, and **AVG LATENCY** — over the rows of this page. Each row is one call: its method, status, path, user, latency, a type tag (**auto**, **custom**, **mcp** or **system**), and the time. A call made with an access token also names the token beside the user, and a call made over MCP names its tool (Core 0.67.1 and later). The two 417 rows at the top are Chapter 9's calls for a version that does not exist.
 
    ![The Activity Log, newest call first.](images/20-02-activity.png)
 
@@ -32,7 +32,7 @@ Select **Settings** at the foot of the sidebar. Six tabs, one subject each.
 
    ![Settings · Core profile: the server's own numbers.](images/20-05-core-profile.png)
 
-3. **AI Assistant** picks the model behind the assistant panel and the model-calling pages: an **Enable AI Assistant** switch for the chat panel, then the **AI Provider**, the key under **Authentication** — "Stored in your OS keychain" — and the **Model**, with a badge naming what is active and **Save Config** at the foot. The note says the data goes through the MCP door of the next tab. The book's choice is **Anthropic** and **Claude Opus 5.5**.
+3. **AI Assistant** picks the model behind the assistant panel and the model-calling pages: an **Enable AI Assistant** switch for the chat panel, then the **AI Provider**, the key under **Authentication** — "Stored in your OS keychain" — and the **Model**, with a badge naming what is active and **Save Config** at the foot. Since v0.191.0 the models are a row of chips, not the list the shot shows. The note says the data goes through the MCP door of the next tab. The book's choice is **Anthropic** and **Claude Opus 5.5**.
 
    ![Settings · AI Assistant: provider, key and model.](images/20-06-ai-assistant.png)
 

@@ -2,7 +2,7 @@
 
 [Minimal Studio](https://littlebitlabs.com) is the desktop and web client of a Minimal Core: the screens where you sign in, explore tables, call and build APIs, manage access tokens and table governance, add databases and promote between spaces. This repository holds one file that teaches an AI coding agent to use it: what Studio is, how to choose between its screens and the Core's own MCP and REST interfaces, how each common task goes, what every refusal means, and what the agent must never do on its own.
 
-It is the short, agent-facing version of the [Book of Minimal Studio](book/00-preface.md), which shows a screenshot for every step. Every rule in it was run in Minimal Studio v0.189.0 or comes from Littlebit Labs' published guides; what was not run is listed in the skill under "Not verified" and the agent is told to ask you.
+It is the short, agent-facing version of the [Book of Minimal Studio](book/00-preface.md), which shows a screenshot for every step. Its rules were run in Minimal Studio v0.189.0 or come from Littlebit Labs' published guides. Rules marked † were changed for v0.193.0 from its release notes, source and checks on Minimal Core 0.69.2, and were not re-run in Studio. What was not run is listed in the skill under "Not verified" and the agent is told to ask you.
 
 ## What the skill covers
 
@@ -91,7 +91,7 @@ sha256sum -c --ignore-missing SHA256SUMS.txt     # on a Mac: shasum -a 256 -c --
 
 ## Good to know
 
-- The skill and the book describe Minimal Studio v0.189.0 (the Mac app and the web build, run against a local Core; Windows, Linux and a release web build were not run). The downloads above are the current release, v0.193.0: the release notes of v0.190.0 to v0.193.0 list what changed since.
+- The book and the skill were written by running Minimal Studio v0.189.0 (the Mac app and the web build, run against a local Core; Windows, Linux and a release web build were not run). On 2026-12-05 their text was corrected for v0.193.0 without running them again: the book's pictures are v0.189.0's, and the skill marks its changed rules †. The downloads above are the current release, v0.193.0: the release notes of v0.190.0 to v0.193.0 list what changed since.
 - The agent prefers the Core's MCP door or REST once you have set an access token up for it (in your own MCP client, or a headers file only you can read: it never sees or mints one in the chat), and drives Studio's screen only when it has to. Studio's code editor takes no typed text from automation on the desktop app, so for editing it uses the web build.
 - Codex reads at most 32 KiB of AGENTS.md files in all and cuts the rest without a warning, and this brief is about 30 KB: keep it in a folder of its own, or raise `project_doc_max_bytes` in `~/.codex/config.toml`.
 - To install a Minimal stack first, use the [Minimal Pitstop](https://github.com/littlebitlabs/minimal-pitstop) setup skill.

@@ -1,6 +1,6 @@
-<!-- generated from minimal-studio-SKILL.md v0.1.0 by scripts/render-agent-skills.sh — do not edit by hand -->
+<!-- generated from minimal-studio-SKILL.md v0.2.0 by scripts/render-agent-skills.sh — do not edit by hand -->
 
-# Minimal Studio skill — one brief, every agent's format (v0.1.0)
+# Minimal Studio skill — one brief, every agent's format (v0.2.0)
 
 Save the file for YOUR agent in the project where you work, at the path in the middle column. **Most of these paths
 start with a dot — Finder and plain `ls` hide them** (Cmd+Shift+. in Finder, `ls -la` in a shell). Every file

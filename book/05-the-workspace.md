@@ -16,11 +16,11 @@ All the steps of this chapter happen in the Studio window.
 
    ![Pick your workspace for the provisioner on a Core with no organization.](images/05-02-fresh-server.png)
 
-3. Select **Create the organization**. Studio opens **Organizations**, now with **+ New Org** available. The note under the title reads "Editing: A sys: user is refused on this route: sign in as an ordinary user to edit." The provisioner creates an organization; an ordinary user changes it.
+3. Select **Create the organization**. A `sys:` sign-in gets one screen, with no sidebar: **Organizations**, marked **PROVISIONING**, with **Refresh**, **New Org** and, at the top right, **Sign out**. The provisioner creates an organization; an ordinary user changes it. The shot shows v0.189.0, which opened the full app here, as does what lies behind the dialogs of the next steps.
 
    ![Organizations for the provisioner, with no organization yet.](images/05-03-organizations-provisioner.png)
 
-4. Select **New Org**. The dialog **New organization** asks for eight fields, all required, and four role lists. Its first line says "A new org starts active. Role columns you leave empty start as your own roles." **Abbreviation** carries the warning "Cannot be changed later." The red list at the foot names what is still missing, and **Create** stays grey until it is empty.
+4. Select **New Org**. The dialog **New organization** asks for eight fields, all required, and four role lists. Its first line says "A new org starts active. Role columns you leave empty start as your own roles." **Abbreviation** carries the note "At most 5 characters. Cannot be changed later." The red list at the foot names what is still missing, and **Create** stays grey until it is empty.
 
    ![The New organization dialog before anything is typed.](images/05-04-new-org-empty.png)
 
@@ -39,7 +39,7 @@ All the steps of this chapter happen in the Studio window.
 
    ![The dialog filled in for Acme Corporation; Create is available.](images/05-05-new-org-filled.png)
 
-6. Select **Create**. A message reads "Organization created", and the list holds one card: **Acme Corporation**, `acme`, **active**, the administrator's name and email, the organization's address, the organization's ID with a copy button, and the times it was created and last updated, with `sys:setup` as the one who updated it. Under it are the role lists: `admin` may read the organization, update it, delete it and create projects, because `admin` was the role you signed in with. **Create a database (set by a provisioner)** and **Drop a database (set by a provisioner)** read "nobody".
+6. Select **Create**. A message reads "Organization created", and the screen holds one card: **Acme Corporation**, **active**, `acme`, the organization's ID with a copy button, then **Status**, **DDL roles** and **Delete**. The shot shows v0.189.0's fuller card with its role lists; Chapter 15 reads them on **Organizations** as `john.doe`. In them, `admin` may read the organization, update it, delete it and create projects, because `admin` was the role you signed in with. **Create a database (set by a provisioner)** and **Drop a database (set by a provisioner)** read "nobody".
 
    ![Acme Corporation, created, with its role lists.](images/05-06-org-created.png)
 
@@ -59,7 +59,7 @@ Copy the organization's ID with the button beside it: the next sign-in asks for 
 
    ![Projects in Acme Corporation, with no project yet.](images/05-09-projects-empty.png)
 
-3. Select **New Project**. The dialog asks for **Project name**, **Abbreviation**, which cannot be changed later, and **Description**, then three role lists, each with a note on what it allows. **Read the project** is "Never empty. Also lets a role list the project's history." **Change the project** "Also reads real passwords, lists every space and feature, and changes the connections. Empty freezes the project." **Delete the project**: "Empty means nobody can delete the project." Left empty, each starts as your own roles. Below them, **DATABASE CONNECTIONS (1)** holds the first connection, **Database 1**.
+3. Select **New Project**. The dialog asks for **Project name**, **Abbreviation**, at most 10 characters and never changed later, and **Description**, then three role lists, each with a note on what it allows. **Read the project** is "Never empty. Also lets a role list the project's history." **Change the project** "Also reads real passwords, lists every space and feature, and changes the connections. Empty freezes the project." **Delete the project**: "Empty means nobody can delete the project." Left empty, each starts as your own roles. Below them, **DATABASE CONNECTIONS (1)** holds the first connection, **Database 1**.
 
    ![The New project dialog before anything is typed.](images/05-10-new-project-empty.png)
 
@@ -140,7 +140,7 @@ flowchart TD
 
 *Acme's workspace, from the organization down to the spaces and the feature.*
 
-Each level is addressed by an ID that the Core generates, a string of 26 characters such as the one you copied. The organization and the project also carry an abbreviation, `acme` and `people`, which the Core uses in the paths of their APIs, and which is why it cannot change. Role lists sit on the organization and on the project; a space and a feature have an owner instead, the person who created them. Volume 1, chapter 3 of the Book of Minimal sets out the same ladder from the wire.
+Each level is addressed by an ID that the Core generates, a string of 26 characters such as the one you copied. The organization and the project also carry an abbreviation, `acme` and `people`, which the Core uses in the paths of their APIs, and which is why it cannot change. An organization's has at most 5 characters, a project's at most 10. Role lists sit on the organization and on the project; a space and a feature have an owner instead, the person who created them. Volume 1, chapter 3 of the Book of Minimal sets out the same ladder from the wire.
 
 ## Exercises
 

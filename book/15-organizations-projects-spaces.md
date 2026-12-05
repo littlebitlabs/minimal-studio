@@ -14,7 +14,7 @@ All the steps of this chapter happen in the Studio window, except those of **As 
 
    ![Provisioning: the organizations of the deployment.](images/15-01-provisioning.png)
 
-3. The line under the title says what the page is: "the routes only an operator may call. Every call carries the server key and the sys: user id below." The field **Provisioner user id** holds `sys:studio` for `john.doe`: the page sends that identity, with the server key, which Chapter 4 called a provisioner. **As the provisioner** signs in as one.
+3. The line under the title says what the page is: "the routes only an operator may call. Every call carries the server key and the sys: user id below." The field **Provisioner user id** holds `sys:studio` for `john.doe`: the page sends that identity, with the server key, which Chapter 4 called a provisioner. **As the provisioner** signs in as one, and uses this page to grant the schema roles.
 
 ## Organizations
 
@@ -26,7 +26,7 @@ All the steps of this chapter happen in the Studio window, except those of **As 
 
 ## Projects
 
-1. Select **Projects**. The People project lists its abbreviation, its engine and database, `PostgreSQL · acme`, its description and its ID. The row offers **Edit**, **Add database**, **Edit connections**, **History**, **Schema roles** and delete. **Schema roles** is greyed for `john.doe`: it is the control Chapters 6, 16 and 19 keep running into.
+1. Select **Projects**. The People project lists its abbreviation, its engine and database, `PostgreSQL · acme`, its description and its ID. The row offers **Edit**, **Add database**, **Edit connections**, **History**, **Schema roles** and delete. **Schema roles** is greyed for `john.doe`: it is the control Chapters 6, 16 and 19 keep running into. A `sys:` sign-in no longer reaches this page; **As the provisioner** grants the same roles from **Provisioning**.
 
 2. Select the arrow at the row's start. The row opens on three role lists, **Read the project**, **Change the project** and **Delete the project**, all `admin`, and two more, **Read the schema** and **Change the schema**, which read **nobody** and are "set by a provisioner". Under them, **Embeddings** reads "off · dimension not set (fixed at 1536)", and **Connections (1)** lists the connection to `acme`: the host and port, the user, the pool of 20 open and 5 idle connections, and the timeouts. The password reads as a mask; **Reveal passwords** is the way to see it.
 
@@ -36,9 +36,9 @@ The two schema lists are the reason Live database, Scan and Schema Changes answe
 
 ## As the provisioner
 
-A provisioner is a sign-in whose user ID starts with `sys:`. Sign out and sign in again as `sys:setup`, as Chapter 5 did, or open a second Studio in a browser, which is what the book did (Chapter 2). Several pages carry a note of their own for it.
+A provisioner is a sign-in whose user ID starts with `sys:`. Sign out and sign in again as `sys:setup`, as Chapter 5 did, or open a second Studio in a browser, which is what the book did (Chapter 2). Studio changed here after the book's run: a `sys:` sign-in now gets one screen only, and the schema roles are granted from **Provisioning**. The shots of this section show v0.189.0, where the provisioner also walked **Projects** and **Provisioning**.
 
-1. On **Organizations**, the note reads "Editing: A sys: user is refused on this route: sign in as an ordinary user to edit." **New Org**, **Status**, **DDL roles** and delete are live, and **Edit** is grey.
+1. The one screen is **Organizations**, with no sidebar: **New Org** at the top, and on each organization its ID, **Status**, **DDL roles** and **Delete**. There is no **Edit**: an ordinary user changes an organization's details.
 
    ![Organizations as the provisioner: everything but Edit.](images/15-09-organizations-as-provisioner.png)
 
@@ -46,7 +46,7 @@ A provisioner is a sign-in whose user ID starts with `sys:`. Sign out and sign i
 
    ![The DDL roles of the organization: both lists empty.](images/15-11-ddl-roles-dialog.png)
 
-   Chapter 16 creates a database, which needs the first list. Type `admin` into **Create a database**, press `Enter`, and select **Save roles**: the chip "admin ×" appears, **Drop a database** stays "nobody", and "Database roles saved" follows. The organization's card then reads "Create a database (set by a provisioner): admin".
+   Chapter 16 creates a database, which needs the first list. Type `admin` into **Create a database**, press `Enter`, and select **Save roles**: the chip "admin ×" appears, **Drop a database** stays "nobody", and "Database roles saved" follows. **Organizations**, read as `john.doe`, then shows on the card "Create a database (set by a provisioner): admin".
 
    ![admin in the Create a database list, ready to save.](images/15-13-ddl-create-admin.png)
 
@@ -60,23 +60,21 @@ A provisioner is a sign-in whose user ID starts with `sys:`. Sign out and sign i
 
    The book put both lists back to "nobody" when Chapter 16 was done, so the other shots of this chapter read "nobody".
 
-3. On **Provisioning**, the field **Provisioner user id** now holds `sys:setup`, the identity that signed in (for `john.doe` it read `sys:studio`), and the table lists Acme with **active**, the administrator, and, under **Database roles**, "create: nobody" and "drop: nobody" (the shot was taken before the grants above).
+3. Grant the schema roles from an ordinary sign-in. Sign out, sign in as `john.doe`, open **Projects** and copy the ID of **People**. Then open **Provisioning**: its **Provisioner user id**, `sys:studio`, goes with the call, beside the server key.
 
-   ![Provisioning as sys:setup.](images/15-10-provisioning-as-provisioner.png)
+   ![v0.189.0: Provisioning as sys:setup.](images/15-10-provisioning-as-provisioner.png)
 
-4. On **Projects**, the same note reads "Editing and deleting: A sys: user is refused on this route: sign in as an ordinary user to edit." **Edit**, **Add database** and **Edit connections** are grey; **History** and **Schema roles** are live. **Schema roles** is the reason a provisioner opens this page.
+4. Select the key icon on Acme's row. In the dialog **Database roles of Acme Corporation**, select **Schema (project)**, paste the ID into **Project id**, type `admin` into **schema_read_roles** and into **schema_write_roles**, and select **Apply**: "Schema roles saved".
 
-   ![Projects as the provisioner: three controls grey, History and Schema roles live.](images/15-05-projects-as-provisioner.png)
+The next four shots show how v0.189.0 did the same, from **Projects** and its **Schema roles** dialog. A `sys:` sign-in no longer reaches that page, and the button stays greyed for an ordinary user.
 
-5. Select **Schema roles**. "Schema roles of People": "Until a role is granted here, the schema and database routes refuse everyone." There are two lists, **Change the schema** and **Read the schema**, both reading "nobody".
+![v0.189.0: Projects as the provisioner, with History and Schema roles live.](images/15-05-projects-as-provisioner.png)
 
-   ![The Schema roles dialog, both lists empty.](images/15-06-schema-roles-dialog.png)
+![v0.189.0: the Schema roles dialog, both lists empty.](images/15-06-schema-roles-dialog.png)
 
-6. Type `admin` into each list and press `Enter`: the role appears as a chip, "admin ×", and the counter reads "5/255". Select **Save roles**: "Schema roles saved".
+![v0.189.0: admin in both lists, ready to save.](images/15-07-schema-roles-filled.png)
 
-   ![admin in both lists, ready to save.](images/15-07-schema-roles-filled.png)
-
-   ![Schema roles saved.](images/15-08-schema-roles-saved.png)
+![v0.189.0: Schema roles saved.](images/15-08-schema-roles-saved.png)
 
 The grant is for the role `admin` on the project: every user with that role, `john.doe` among them, may now read the shape of Acme's database and change it. Chapters 6, 16 and 19 return to their pages as `john.doe` and find them open.
 
@@ -94,6 +92,6 @@ The rule changes how Acme plans its spaces. A space cannot be removed or handed 
 
 ## Exercises
 
-1. On **Organizations**, read the four role lists and the two database lists. Check which of them read **nobody**, and which control of the provisioner's page the note says is refused.
+1. On **Organizations**, read the four role lists and the two database lists. Check which of them read **nobody**, and which control the provisioner's screen leaves out.
 2. On **Projects**, open **People** and select **Reveal passwords**. Note what the page does, and select the control again to hide it.
 3. On **Spaces**, open **History** on `prod` and read who touched it, and when.

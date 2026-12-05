@@ -6,7 +6,7 @@
 
 ## The page
 
-1. Press `⌘6`. The page is headed **Insights**, "data conversations for a persona's eyes", with the door's state, **115 tools**, in green, and **No persona selected**; to the right, the model, **Claude Opus 5.5**, and the database, `acme · PostgreSQL`.
+1. Press `⌘6`. The page is headed **Insights**, "data conversations for a persona's eyes", with the door's state, its count of tools, in green (**115 tools** on the book's Core, 116 on Core 0.69.2), and **No persona selected**; to the right, the model, **Claude Opus 5.5**, and the database, `acme · PostgreSQL`.
 
 2. A panel at the top names the address and the token, and **Connect** tries the door. Under it, **Schema Sampling** sets how much of the data goes to the model: **10 rows**, a style named **Spectrum**, and **Rebuild**. The warning is in orange: "Higher row counts send more data to the AI provider and consume more tokens."
 

@@ -1,6 +1,6 @@
 # 19. Features, table indexing and schema changes
 
-Three pages shape what the Core knows about Acme's data. **Features** group the definitions of a project. **Table Indexing** makes the tables of a registered database known to Minimal. **Schema Changes** runs SQL on the live database, with a classifier that refuses what is dangerous. The last two need the project's schema roles, so this chapter shows them refused, as they are on a new project, and then open, after the grant of Chapter 15.
+Three pages shape what the Core knows about Acme's data. **Features** group the definitions of a project. **Table Indexing** makes the tables of a registered database known to Minimal. **Schema Changes** runs SQL on the live database, with a classifier that refuses what is dangerous. The last two need the project's schema roles, so this chapter shows them refused, as they are on a new project, and then open, after the grant of Chapter 15 (in v0.193.0 it is made on **Provisioning**).
 
 > **Setup.** The workspace of Chapter 5: Studio signed in as `john.doe` in **acme · People**.
 
@@ -64,7 +64,7 @@ Acme's eight tables were indexed when the project registered its database (Chapt
 
    ![The run listed in the history.](images/19-10-run-history.png)
 
-The table exists in the database now, and **Live database** on **Schema Explorer** lists it as **not indexed** (Chapter 6). The box **Re-index the database afterwards, so new tables are governed** was left clear, so the new table was not indexed; the box is the way to index a table made through this page.
+The table exists in the database now, and **Live database** on **Schema Explorer** lists it as **not indexed** (Chapter 6). The box **Re-index the database afterwards, so new tables are governed** was left clear, so the new table was not indexed; the box is the way to index a table made through this page. A table indexed that way starts with all twelve locks on, REST **GET** included, where a table found by indexing leaves REST **GET** open.
 
 Remove the table with a second run, `DROP TABLE book_scratch`, and its own confirmation. It succeeds the same way, and the Live database list is the one of Chapter 6 again, without `book_scratch`.
 

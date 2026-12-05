@@ -28,7 +28,7 @@ All the steps of this chapter happen in the Studio window.
 
    ![The copy listed in staging at version 1.0.](images/10-04-staging-list.png)
 
-3. Open it, select **Try**, then **Try it**. The call carries `?version=1.0` and answers 200 with the same counts as in `dev`: the copy brought its connection, password included, so nothing had to be typed again.
+3. Open it, select **Try**, then **Try it**. The call carries `?version=1.0` and answers 200 with the same counts as in `dev`: the copy brought its **database** block with it, so nothing had to be typed again.
 
    ![The copy answers in staging.](images/10-05-staging-try.png)
 
@@ -73,5 +73,5 @@ A promotion is a copy, not a move: change the definition in `dev` and `prod` kee
 ## Exercises
 
 1. In `staging`, open **pending-leave** and select **History**. Count its versions and compare with `dev`.
-2. In `prod`, open **Try** and check the version in the URL. Then change the workspace back to `dev` and check the version the definition carries there.
+2. In `prod`, open **Try** and check the version in the URL. Then change the workspace back to `dev`, open the definition again (a change of space closes it) and check the version it carries there.
 3. Open the **Promote** dialog from `dev` without promoting. Check which target space it offers first and the version it proposes, then select **Cancel**.

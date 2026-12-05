@@ -30,7 +30,7 @@ A template is a statement of intent; it protects nothing until a table follows i
 
 ## Table governance
 
-1. Select **Table Governance**. The page lists the indexed tables of `acme`, eight of them, each with a **Template** chooser and its **Locks**. Every table reads "fresh from indexing — serving reads only", and under it "table: create, update, delete · mcp: all · m2m: all": a new table starts with writes locked, and with the agent and machine channels shut.
+1. Select **Table Governance**. The page lists the indexed tables of `acme`, eight of them, each with a **Template** chooser and its **Locks**. Every table reads "fresh from indexing — serving reads only", and under it "table: create, update, delete · mcp: all · m2m: all": a table found by indexing starts with writes locked, and with the agent and machine channels shut. (A table made on **Schema Changes** starts with reads locked as well, Chapter 19.)
 
    ![Table Governance before any change: eight tables, no template.](images/18-04-governance-before.png)
 
@@ -73,7 +73,7 @@ A table starts with its agent channel closed, as the banner of **Access** says. 
 
    ![Table Governance with employee and department opened.](images/18-09-governance-two-open.png)
 
-3. Select **Home**. The **Govern** step now reads "Governed" over "0 templates in use · 7 tables locked", and the **MCP** line under **Serve**, "agent door · live · 115 tools".
+3. Select **Home**. The **Govern** step now reads "Governed" over "0 templates in use · 7 tables locked", and the **MCP** line under **Serve**, "agent door · live · 115 tools" (the count is the book's Core's; Core 0.69.2 offers 116).
 
    ![Home after the changes: governed, and the door live.](images/18-10-home-governed.png)
 

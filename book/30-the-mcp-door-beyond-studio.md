@@ -8,13 +8,13 @@ Chapter 17 ended with a token that Studio itself holds. A token is only a string
 
 1. Sign in as Chapter 17 did for `mcp:agent`: select **Direct to Core**, type the Core's address, and under **Identity options** type `mcp:book-client` as the **User ID** and keep the role `admin`. Paste the server key and select **Continue**. On **Pick your workspace**, paste your organization's ID as in Chapter 5, choose `prod` as the space and `leave` as the feature, and select **Open Studio**.
 
-2. Select **Access Tokens** in the sidebar, then **Mint token**. Type `book-client` as the **Name** and `Chapter 30: a token for another client` as the **Description**. Leave **Type** on **MCP agent**, **Roles** on `admin` and **May do** on create and read, and type `1` in **Expires in (days)**. Select **Mint token** and copy the token that the dialog shows. Before you select **Done**, put it in a file that only you can read, so that it never sits on a command line. On a Mac:
+2. Select **Access Tokens** in the sidebar, then **Mint token**. Type `book-client` as the **Name** and `Chapter 30: a token for another client` as the **Description**. Leave **Type** on **MCP agent** and **Roles** on `admin`, tick **Create** so that **May do** reads "create, read" (the dialog now opens read-only), and type `1` in **Expires in (days)**. Select **Mint token** and copy the token that the dialog shows. Before you select **Done**, put it in a file that only you can read, so that it never sits on a command line. On a Mac:
 
    ```bash
    ( umask 077; printf 'LB-Access-Token: %s\n' "$(pbpaste)" > book-token.header )
    ```
 
-3. Mint a second token, `book-no-create`, in the same way with **Create** unticked: the line **May do** then reads "read only". Save it as `book-no-create.header`. The terminal section below uses it to meet a refusal.
+3. Mint a second token, `book-no-create`, in the same way without ticking **Create**: the line **May do** then reads "read only". Save it as `book-no-create.header`. The terminal section below uses it to meet a refusal, one that only a Core older than 0.67.1 gives.
 
    ![Access Tokens as mcp:book-client: book-client may create and read, book-no-create may only read.](images/30-01-tokens-minted-as-mcp-user.png)
 
@@ -78,9 +78,9 @@ Studio hides what the door asks for; a terminal shows it. Every call of a tool i
    mcp meta_describe_table '{"type":"pg","schema":"acme","table":"holiday"}' -H "X-Session-Id: $SID"
    ```
 
-   The first answers the text `pong`. The text of the second is a JSON list of four columns: `id`, an integer with the default `nextval('holiday_id_seq'::regclass)`; `name`, `character varying` of length 60; `region`, `character varying` of length 4; and `observed`, a `date`. None may be null. They are the columns of Appendix A. The arguments are the engine's two-letter code (`pg`), the name under which the project registered the database (`acme`) and the table. The tools that give these names are the ones on Studio's **MCP** page, which counts 115.
+   The first answers the text `pong`. The text of the second is a JSON list of four columns: `id`, an integer with the default `nextval('holiday_id_seq'::regclass)`; `name`, `character varying` of length 60; `region`, `character varying` of length 4; and `observed`, a `date`. None may be null. They are the columns of Appendix A. The arguments are the engine's two-letter code (`pg`), the name under which the project registered the database (`acme`) and the table. The tools that give these names are the ones on Studio's **MCP** page, which counted 115 on the book's Core (116 on Core 0.69.2).
 
-5. Now take pieces away. Each of these four calls is refused in its own way:
+5. Now take pieces away. On the book's Core each of these four calls is refused in its own way. From Core 0.67.1 the door no longer checks a token's key-type letters (each tool is held to them instead), so there the second call opens a session:
 
    ```bash
    H=/dev/null mcp ping '{}'
@@ -92,11 +92,11 @@ Studio hides what the door asks for; a terminal shows it. Every call of a tool i
    | The call | Status | The door says |
    |---|---|---|
    | No token | 401 | `this endpoint requires an access token: send LB-Access-Token` |
-   | A token that may not create | 401 | `access token is not valid for this request`, with the reason in `data`: `this token's key_type does not permit this HTTP method` |
+   | A token that may not create (Core older than 0.67.1) | 401 | `access token is not valid for this request`, with the reason in `data`: `this token's key_type does not permit this HTTP method` |
    | No `X-Session-Id` | 200, `isError: true` | `this call carries no X-Session-Id header. Initiate a session first -- call the start_ai_session tool with a name and a context, then send the session_id it returns as X-Session-Id on every call` |
    | A session that does not exist | 200, `isError: true` | `recording this call failed and nothing was executed: the conversation API answered 404: ... "session not found"` |
    | A role that may not write sessions (the section below) | 200, `isError: true` | `the session API answered 403 Forbidden: ... caller does not hold a role permitted to write sessions in this project` |
-   | A token owned by a person (Chapter 17) | 403 | `this access token's owner is not an MCP identity: mint the token for an MCP user/persona/profile whose id carries the deployment's MCP prefix` |
+   | A token owned by a person, with an agent prefix (Chapter 17) | 403 | `this access token's owner is not an MCP identity: mint the token for an MCP user/persona/profile whose id carries the deployment's MCP prefix` |
    | A deleted token (the last section) | 401 | `access token is not valid for this request`, with the reason in `data`: `access token does not resolve to an active, unexpired grant` |
 
    The pattern is worth keeping. A problem with the token is an HTTP error. A problem with the session is an HTTP 200 whose result says `isError`, because the tool did not run: a call that cannot be recorded in its session is not executed.
@@ -136,7 +136,7 @@ Any MCP client that can send two headers can use the same token. This edition ra
 
    `-p` prints the answer and exits. `--mcp-config` loads the file, and `--strict-mcp-config` ignores every other server you have set up. `--allowedTools` names the one tool Claude Code may call, because in this mode nobody is there to be asked. `--max-budget-usd` caps the spend. The last two flags make it print one JSON event per line: the connection, each tool call and the answer.
 
-   The first event says that `minimal-book` is `connected`, with the 115 tools of the door. The model does not know that a session is open behind the header: the tools' descriptions say a session is needed, so it asks for `start_ai_session`, which is not on the allowed list, and the run ends with "I need permission to call the `start_ai_session` tool. Please approve it so I can proceed — it's required before any other minimal-book tool call." That run took two minutes and cost US$0.14.
+   The first event says that `minimal-book` is `connected`, with the 115 tools of the book's door (Core 0.69.2 has 116). The model does not know that a session is open behind the header: the tools' descriptions say a session is needed, so it asks for `start_ai_session`, which is not on the allowed list, and the run ends with "I need permission to call the `start_ai_session` tool. Please approve it so I can proceed — it's required before any other minimal-book tool call." That run took two minutes and cost US$0.14.
 
 3. Tell it. Start the prompt with "A session is already open for this connection (its id is sent as the X-Session-Id header), so do not call start_ai_session." and keep the rest. This time the run calls `meta_describe_table` with `{"type":"pg","schema":"acme","table":"holiday"}` and answers with a reply such as:
 
@@ -159,7 +159,7 @@ The token carries the identity. The person who holds it need not be its owner.
 
 1. Select **Sign out**, and sign in again as `john.doe` with the role `admin`, in the same workspace.
 
-2. Open **Settings**, tab **MCP**. Type `http://127.0.0.1:13146/minimal/mcp/rpc/v1` as the **MCP server URL**, paste the token of `book-client` into **MCP access token**, and select **Test**. The line "Connected — 115 tools available" appears. Select **Save**.
+2. Open **Settings**, tab **MCP**. Type `http://127.0.0.1:13146/minimal/mcp/rpc/v1` as the **MCP server URL**, paste the token of `book-client` into **MCP access token**, and select **Test**. The line "Connected — 115 tools available" appears (the count is the Core's; 116 on Core 0.69.2). Select **Save**.
 
    ![Settings → MCP, signed in as john.doe: the door answers with 115 tools for a token that mcp:book-client owns. The token is masked.](images/30-02-settings-mcp-connected.png)
 
@@ -177,7 +177,7 @@ Every session reads `"user_id":"mcp:book-client"`. John asked, and the door answ
 
 ## Who may open a session
 
-Studio opens a session when it connects, the terminal opened one with `start_ai_session`, and the Core does not let every role do it: the project decides which roles may write sessions. On the book's Core `admin` may, and `viewer` may not.
+Studio opens a session when it connects, the terminal opened one with `start_ai_session`, and the Core does not let every role do it: the project decides which roles may write sessions. On the book's Core `admin` may, and `viewer` may not. Core 0.69.2 also lets a role that may only read the project open a session over MCP, and refuses every turn the client then adds; the refusals below are those of the book's Core.
 
 This edition made the token of this section by calling the Core's token route with the book Core's server key, under the identity `mcp:book-viewer` and the role `viewer`, with the key type create and read. That is the call that the Mint dialog makes, but it was not made through the dialog, which offers only the roles of whoever is signed in: whether Studio's own screens let a `viewer` sign-in reach the dialog was not tried (Appendix C).
 
@@ -201,7 +201,7 @@ This section is described, not run. The book's gateway no longer exists, so the 
 
 ## Clean up
 
-1. On **Access Tokens**, switch the list from **Mine, in this space** to **Whole project (organization admins)**. It lists the tokens of every owner. Select the bin of each token of this chapter and select **Delete** in the dialog: "Whatever uses this token stops working at once. This cannot be undone." A deleted token answers 401 on the door, with the reason of the last row of the table above.
+1. On **Access Tokens**, switch the list from **Mine, in this space** to **Whole project (organization admins)**. It lists the tokens of every owner. Select the bin of each token of this chapter and select **Delete** in the dialog: "Whatever uses this token stops working at once. Tokens minted with it are deleted too (Minimal 0.64.1 and later). This cannot be undone." A deleted token answers 401 on the door, with the reason of the last row of the table above.
 
 2. Delete `book-token.header`, `book-no-create.header` and `book-mcp.json`.
 
@@ -213,4 +213,4 @@ Volume 1, chapter 7 of the Book of Minimal sets out the door, its sessions and t
 
 1. Run the health call and read the answer. Which credentials did it need?
 2. Paste the function, and send `ping` with no token: `H=/dev/null mcp ping '{}'`. Read the status and the sentence.
-3. In the **Mint token** dialog, untick **Create** and read what **May do** says. Select **Cancel**.
+3. In the **Mint token** dialog, read what **May do** says, tick **Create** and read it again. Select **Cancel**.

@@ -24,17 +24,17 @@ All the steps of this chapter happen in the Studio window.
 
    ![The column search narrows leave_request to its two dates.](images/06-05-column-search.png)
 
-Only the eight tables are listed: the views of Appendix A are not among the indexed tables. In this version the **PK** column shows a dash for every column, `id` included, and the foot of the page counts "0 PK", although `id` is the primary key of every Acme table. That changes once the project's schema read roles are granted, as the end of this chapter shows.
+Only the eight tables are listed: the views of Appendix A are not among the indexed tables. On a new project the **PK** column shows a dash for every column, `id` included, and the foot of the page counts "0 PK", although `id` is the primary key of every Acme table. That changes once the project's schema read roles are granted, as the end of this chapter shows.
 
 ## The live database
 
 1. Select the tab **Live database**. The line under the tabs says that it reads "from the database itself, not from Minimal's index, so it shows tables Minimal was never told about", and that it needs the project's schema read roles.
 
-2. On a new project the read is refused. A red box reads **THE SERVER REFUSED THIS (HTTP 403)** and "caller does not hold a role permitted to read this database's shape". It adds that a 403 is a role check: the project's schema read roles decide who may read the shape, a new project has nobody in that list, and a provisioner sign-in grants it, under **Projects** and **Schema roles**. The table below reads "Nothing could be read."
+2. On a new project the read is refused. A red box reads **THE SERVER REFUSED THIS (HTTP 403)** and "caller does not hold a role permitted to read this database's shape". It adds that a 403 is a role check: the project's schema read roles decide who may read the shape, a new project has nobody in that list, and a provisioner sign-in grants it, under **Projects** and **Schema roles**. The table below reads "Nothing could be read." That last direction is out of date: a `sys:` sign-in no longer reaches **Projects**, and the role is granted from **Provisioning** (Chapter 15).
 
    ![Live database refused with HTTP 403 on a new project.](images/06-03-live-database-403.png)
 
-Chapter 15 grants those roles, signed in as the provisioner, and the sections below come back to this tab afterwards.
+Chapter 15 grants those roles with a provisioner's user ID, and the sections below come back to this tab afterwards.
 
 ## After the grant
 

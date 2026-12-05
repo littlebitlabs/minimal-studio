@@ -6,7 +6,7 @@ The AI Assistant is a panel that sits beside any page. It answers questions abou
 
 ## Where it is set
 
-1. Open **Settings → AI Assistant**. At the top, **Enable AI Assistant** shows or hides the chat panel, "sparkles button in top bar", and a badge names what is active, "Active: Anthropic — Claude Opus 5.5". Below it, three things: the **AI Provider**, the key under **Authentication**, and the **Model**; **Save Config** stores them. The key line reads "Stored in your OS keychain", never in a file of the project. The book's choice is **Anthropic**, with **Claude Opus 5.5**.
+1. Open **Settings → AI Assistant**. At the top, **Enable AI Assistant** shows or hides the chat panel, "sparkles button in top bar", and a badge names what is active, "Active: Anthropic — Claude Opus 5.5". Below it, three things: the **AI Provider**, the key under **Authentication**, and the **Model**; **Save Config** stores them. The **Model** is now picked from a row of chips, not from the list in the shot, and under the key a line reads "Sign out keeps this key. To remove it, clear the field and press Save Config." The key line reads "Stored in your OS keychain", never in a file of the project. The book's choice is **Anthropic**, with **Claude Opus 5.5**.
 
    ![Settings · AI Assistant: provider, key and model.](images/20-06-ai-assistant.png)
 
@@ -18,7 +18,7 @@ The AI Assistant is a panel that sits beside any page. It answers questions abou
 
    ![The AI Assistant panel on Home, with its suggestions.](images/14-01-assistant-panel.png)
 
-   On **Insights** the same button did not open the panel in this edition.
+   On **Insights** the same button is greyed: "This page has its own assistant".
 
 2. Select "List all custom API definitions". The panel shows your question, "Thinking…", and then the tool it called, `list_definitions`, marked done, and the answer. A reply such as:
 

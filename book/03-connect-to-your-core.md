@@ -8,11 +8,11 @@ Studio shows nothing of its own. Every page reads from a Minimal Core, so the fi
 
 All the steps of this chapter happen in the Studio window.
 
-1. Open Studio. The sign-in page reads "Sign in to continue." and offers two tabs, **Gateway** and **Direct to Core**. **Gateway** is selected first; Chapter 4 uses it. The line at the foot of the page names the version, v0.189.0, and the mode, desktop.
+1. Open Studio. The sign-in page reads "Sign in to continue." and offers two tabs, **Gateway** and **Direct to Core**. **Gateway** is selected first; Chapter 4 uses it. The line at the foot of the page names the version (v0.189.0 in the shot) and the mode, desktop.
 
    ![The sign-in page with the Gateway tab selected.](images/03-01-sign-in-gateway.png)
 
-2. Select **Direct to Core**. The heading becomes "Where is your Core?". Two choices sit under the tabs: **I have a server key**, selected, which the page calls "The usual choice", and **My proxy sends my identity**, which Chapter 4 covers. Below them are **Server URL**, **Server key** and a closed panel, **Identity options**, whose summary reads "No user ID · admin".
+2. Select **Direct to Core**. The heading becomes "Where is your Core?". Two choices sit under the tabs: **I have a server key**, selected, which the page calls "The usual choice", and **My proxy sends my identity**, which Chapter 4 covers. Below them are **Server URL**, **Server key** and a closed panel, **Identity options**, whose summary reads "No user ID · admin". A device that has not yet agreed to the terms also shows a box above **Continue**, "I agree to the Terms of Service, Privacy Policy and Consent Notice.", and **Continue** waits for it (Chapter 2); the shots of this chapter do not show it.
 
    ![Direct to Core with I have a server key selected and the fields empty.](images/03-02-direct-to-core.png)
 
@@ -36,7 +36,7 @@ All the steps of this chapter happen in the Studio window.
 
    ![The key is accepted. The key is masked here.](images/03-07-key-accepted.png)
 
-8. Select **Continue**. The page becomes **Pick your workspace**. Two rows confirm what Studio checked: **Core**, with the address and **Reachable**, and **Identity**, with "john.doe · admin" and **Accepted**. Below them, **Organization ID** asks for an ID; the note says "Your sign-in does not name an organization, so paste its ID once. Project, space and feature are picked from lists." The links **Enter IDs manually instead** and **Check what my roles allow**, which stays pale until an organization is found, sit above **Open Studio** and **Back**.
+8. Select **Continue**. The page becomes **Pick your workspace**. Two rows confirm what Studio checked: **Core**, with the address and **Reachable**, and **Identity**, with "john.doe · admin" and **Accepted**. Below them, **Organization ID** asks for an ID; the note says "Your sign-in does not name an organization, so paste its ID once. Project, space and feature are picked from lists. Nothing to paste yet? Go Back and sign in with the deployment's server key and a user id starting with sys: to create the first one." The links **Enter IDs manually instead** and **Check what my roles allow**, which stays pale until an organization is found, sit above **Open Studio** and **Back**.
 
    ![Pick your workspace, with the Core reachable, the identity accepted and no organization ID.](images/03-08-pick-workspace.png)
 

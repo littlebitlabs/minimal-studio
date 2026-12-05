@@ -1,6 +1,6 @@
 # 23. Many databases, one project
 
-A project holds as many databases as you register on it, and they need not be the same kind. Studio's **Create database** dialog offers fourteen engines (Chapter 16). This chapter registers all fourteen on one project, each with its own name and its own data, and reads every one back through the same Auto API.
+A project holds as many databases as you register on it, and they need not be the same kind. Studio's **Create database** dialog offers fifteen engines (Chapter 16). This chapter registers fourteen of them on one project, each with its own name and its own data, and reads every one back through the same Auto API. The fifteenth, Amazon Aurora MySQL, came later and the book did not try it.
 
 > **Setup.** Studio signed in through the book's gateway with a second factor, as the section "When the admin screens are locked" of Chapter 4 leaves it: the gateway's workspace, **Acme Inc · People · dev**. **Databases** and **Table Indexing** are admin screens, and a password-only gateway sign-in meets the lock shown there. The fourteen databases run as containers on the gateway's own server, on the private network of its Core (Appendix D); nothing else is needed.
 
@@ -14,22 +14,24 @@ On the gateway, **Projects** → **New Project** opens with a note: "This gatewa
 
 ## Fourteen engines, four ways of speaking
 
-The note on **Databases** says it: "Connections are stored by the wire protocol they speak — every engine on the create forms (TimescaleDB, TiDB, ...) connects as one of these four." A wire protocol is the way a client talks to a database: these engines are built to be talked to the way PostgreSQL, MySQL, MariaDB or ClickHouse is. So whichever of the fourteen engines you pick in **Add database**, what is stored is the type it connects as, and the Auto API names a database by a two-letter code of that type.
+A wire protocol is the way a client talks to a database: these engines are built to be talked to the way PostgreSQL, MySQL, MariaDB or ClickHouse is. Each is still registered under its own type. The note on **Databases** says it: "Each database is registered under its own engine: a CockroachDB or TiDB server is not accepted as PostgreSQL or MySQL." The Auto API names the four plain types by a two-letter code and every other type by its full name.
 
-| Engine | Connects as | Code in the Auto API path | Port the book used | Version that ran |
+The shots of this chapter are older. v0.189.0, which took them, stored an engine under the protocol it speaks and put that protocol's two-letter code in the path. Minimal 0.63.1 and later refuses such a registration.
+
+| Engine | Speaks like | Type in the Auto API path | Port the book used | Version that ran |
 |---|---|---|---|---|
 | PostgreSQL | PostgreSQL | `pg` | 5432 | 17.11 |
-| TimescaleDB | PostgreSQL | `pg` | 5432 | 2.31.0 |
-| Citus | PostgreSQL | `pg` | 5432 | 14.2.0 |
-| CockroachDB | PostgreSQL | `pg` | 26257 | v26.3.5 |
-| YugabyteDB | PostgreSQL | `pg` | 5433 | 2026.1.3.0 |
-| RisingWave | PostgreSQL | `pg` | 4566 | 3.1.1 |
+| TimescaleDB | PostgreSQL | `timescaledb` | 5432 | 2.31.0 |
+| Citus | PostgreSQL | `citus` | 5432 | 14.2.0 |
+| CockroachDB | PostgreSQL | `cockroachdb` | 26257 | v26.3.5 |
+| YugabyteDB | PostgreSQL | `yugabytedb` | 5433 | 2026.1.3.0 |
+| RisingWave | PostgreSQL | `risingwave` | 4566 | 3.1.1 |
 | MySQL | MySQL | `ms` | 3306 | 8.4.13 |
-| Percona Server | MySQL | `ms` | 3306 | 8.4.11 |
-| Vitess | MySQL | `ms` | 33577 | 25.0.0 |
-| TiDB | MySQL | `ms` | 4000 | v7.5.1 |
-| StarRocks | MySQL | `ms` | 9030 | 4.1.7 |
-| SingleStore | MySQL | `ms` | 3306 | 10.9.0 |
+| Percona Server | MySQL | `percona` | 3306 | 8.4.11 |
+| Vitess | MySQL | `vitess` | 33577 | 25.0.0 |
+| TiDB | MySQL | `tidb` | 4000 | v7.5.1 |
+| StarRocks | MySQL | `starrocks` | 9030 | 4.1.7 |
+| SingleStore | MySQL | `singlestore` | 3306 | 10.9.0 |
 | MariaDB | MariaDB | `ma` | 3306 | 11.8.9 |
 | ClickHouse | ClickHouse | `ch` | 9000 | 26.10.3.7 |
 
@@ -70,52 +72,52 @@ The people in the rows are John Doe and Jane Doe (`customer` also holds John Smi
 
 ## Add the others
 
-Repeat the dialog for each engine. The **Type** list holds the fourteen engines. Pick the one you run, and Studio fills in the port that engine usually listens on and, under the list, says what it connects as: for TiDB, "connects as mysql", with the port 4000. The shot was taken after the first thirteen were registered, while four engines were stopped (see "When a database is down"), which is why the page behind it shows an orange error line: the dialog was opened again for TiDB and cancelled, since `orders` was already registered.
+Repeat the dialog for each engine. The **Type** list holds the fifteen engines. Pick the one you run, and Studio fills in the port that engine usually listens on and, under the list, says what it connects as: for TiDB, "connects as tidb" (the shot has the older "connects as mysql"), with the port 4000. The shot was taken after the first thirteen were registered, while four engines were stopped (see "When a database is down"), which is why the page behind it shows an orange error line: the dialog was opened again for TiDB and cancelled, since `orders` was already registered.
 
-![TiDB picked in the Type list: it connects as mysql, and its port is filled in.](images/23-02-add-tidb-database.png)
+![TiDB picked in the Type list, as v0.189.0 showed it, with its port filled in.](images/23-02-add-tidb-database.png)
 
-Studio knows the ports of CockroachDB (26257), YugabyteDB (5433), RisingWave (4566), TiDB (4000) and StarRocks (9030); for any other engine it fills in the port of the type it connects as, and anything you type over a port stays. For the first twelve databases, and for `sales`, the book picked the plain types, **PostgreSQL**, **MySQL**, **MariaDB** or **ClickHouse**, and typed the ports, which stores the same thing. These are the values it used:
+Studio knows the ports of CockroachDB (26257), YugabyteDB (5433), RisingWave (4566), TiDB (4000) and StarRocks (9030); for any other engine it fills in the port of the protocol the engine speaks, and anything you type over a port stays. Pick each engine by its own name: Minimal 0.63.1 and later refuses a server registered under another's name ("the server is cockroachdb, not postgres"). The book's run picked the plain types, **PostgreSQL**, **MySQL**, **MariaDB** or **ClickHouse**, for every row below, and did not run the chapter again. The hosts, ports and usernames are the ones it used:
 
-| Database | **Type** picked | Host | Port | Username |
+| Database | **Type** to pick | Host | Port | Username |
 |---|---|---|---|---|
-| `weather` | PostgreSQL | `poly-timescaledb` | 5432 | `postgres` |
-| `invoices` | PostgreSQL | `poly-citus` | 5432 | `postgres` |
-| `hotel` | PostgreSQL | `poly-cockroach` | 26257 | `root` |
-| `payments` | PostgreSQL | `poly-yugabyte` | 5433 | `yugabyte` |
-| `clicks` | PostgreSQL | `poly-risingwave` | 4566 | `root` |
+| `weather` | TimescaleDB | `poly-timescaledb` | 5432 | `postgres` |
+| `invoices` | Citus | `poly-citus` | 5432 | `postgres` |
+| `hotel` | CockroachDB | `poly-cockroach` | 26257 | `root` |
+| `payments` | YugabyteDB | `poly-yugabyte` | 5433 | `yugabyte` |
+| `clicks` | RisingWave | `poly-risingwave` | 4566 | `root` |
 | `webshop` | MySQL | `poly-mysql` | 3306 | `root` |
-| `helpdesk` | MySQL | `poly-percona` | 3306 | `root` |
-| `accounts` | MySQL | `poly-vitess` | 33577 | `root` |
-| `orders` | MySQL | `poly-tidb` | 4000 | `root` |
+| `helpdesk` | Percona Server | `poly-percona` | 3306 | `root` |
+| `accounts` | Vitess | `poly-vitess` | 33577 | `root` |
+| `orders` | TiDB | `poly-tidb` | 4000 | `root` |
 | `library` | MariaDB | `poly-mariadb` | 3306 | `root` |
 | `weblogs` | ClickHouse | `poly-clickhouse` | 9000 | `default` |
-| `sales` | MySQL | `poly-starrocks` | 9030 | `root` |
+| `sales` | StarRocks | `poly-starrocks` | 9030 | `root` |
 
-Each one passed the same check, "The Core can open this connection." The book added `sales`, the StarRocks database, after the first twelve had been read.
+In the book's run each one passed the same check, "The Core can open this connection." The book added `sales`, the StarRocks database, after the first twelve had been read.
 
-`rides`, the SingleStore database, came last, after the server was enlarged. This time the book picked the engine by name: **SingleStore** in the **Type** list, which reads "connects as mysql". Host `poly-singlestore`, port 3306, username `root`, database name `rides`. It is the one database here with a password: the book started its container with a throwaway root password, which this field takes. It shows dots, and the check line reads "The Core can open this connection."
+`rides`, the SingleStore database, came last, after the server was enlarged. This time the book picked the engine by name: **SingleStore** in the **Type** list, which now reads "connects as singlestore" (the shot has the older "connects as mysql"). Host `poly-singlestore`, port 3306, username `root`, database name `rides`. It is the one database here with a password: the book started its container with a throwaway root password, which this field takes. It shows dots, and the check line reads "The Core can open this connection."
 
 ![Add a database for SingleStore: the type picked by name, and a password, shown as dots.](images/23-03-add-singlestore-database.png)
 
 ## One list
 
-1. Open **Databases** and tick **Probe each database (ask whether it answers)**. Every one of the fifteen rows, `acme` and the fourteen added, reads **yes**. The **Engine** column says the **Type**: seven rows read PostgreSQL, six MySQL, one MariaDB and one ClickHouse, and the page keeps the rows of one type together. The **Hosts** column shows the container name, and the book named each container after its engine. The shot is of the page scrolled until the whole list and its header fit; the chip at the top reads `rides`, the database read last.
+1. Open **Databases** and tick **Probe each database (ask whether it answers)**. Every one of the fifteen rows, `acme` and the fourteen added, reads **yes**. The **Engine** column names each database's own engine; the shot is older, with seven rows reading PostgreSQL, six MySQL, one MariaDB and one ClickHouse. The **Hosts** column shows the container name, and the book named each container after its engine. The shot is of the page scrolled until the whole list and its header fit; the chip at the top reads `rides`, the database read last.
 
-   ![Databases: acme and fourteen more, of four types, all answering.](images/23-04-databases-all-probed.png)
+   ![Databases in the older run: acme and fourteen more, all answering.](images/23-04-databases-all-probed.png)
 
-2. The chip at the top of every page, which read `acme · POSTGRES` before the first add, now opens a list headed "DATABASE", "15 databases in this project", each with its type, in the order they were added. It chooses the **active database**, the one that Schema Explorer, Browse and Auto API show; Table Indexing starts on it and has a list of its own. Choose `weather`, and the chip reads `weather · POSTGRES`. The shot was taken on Table Indexing with `sales` active: the chip reads `sales`, and the list carries the tick on it.
+2. The chip at the top of every page, which read `acme · POSTGRES` before the first add, now opens a list headed "DATABASE", "15 databases in this project", each with its type, in the order they were added. It chooses the **active database**, the one that Schema Explorer, Browse and Auto API show; Table Indexing starts on it and has a list of its own. Choose `weather`, and the chip reads `weather · TIMESCALEDB`. The shot was taken on Table Indexing with `sales` active: the chip reads `sales`, and the list carries the tick on it.
 
-   ![The database chooser: fifteen databases, four types.](images/23-05-database-chooser.png)
+   ![The database chooser in the older run: fifteen databases, four types.](images/23-05-database-chooser.png)
 
 ## Index their tables
 
 A table is served only once it is indexed (Chapter 19). **Table Indexing** shows, for each database, which of its tables are indexed and which are new.
 
-1. Open **Table Indexing**. In **Scan**, choose `rides (mysql)`, the database added last. The page reads "1 table: 0 not indexed yet, 1 indexed", and `trip` is listed as indexed, with a **Re-index** button. The table was already indexed; the book ran no step that would have done it.
+1. Open **Table Indexing**. In **Scan**, choose `rides (singlestore)`, the database added last (the shots of this section show the older types, such as `rides (mysql)`). The page reads "1 table: 0 not indexed yet, 1 indexed", and `trip` is listed as indexed, with a **Re-index** button. The table was already indexed; the book ran no step that would have done it.
 
    ![Table Indexing on the SingleStore database: its table is already indexed.](images/23-06-indexing-rides-indexed.png)
 
-2. `sales`, added with the plain **MySQL** type, came out differently. In **Scan**, choose `sales (mysql)`: "1 table: 1 not indexed yet, 0 indexed", and `daily_sales` is listed with **new**. Tick it and select **Index 1 table**. The book did not find why the two differ.
+2. `sales` came out differently. In **Scan**, choose `sales (starrocks)`: "1 table: 1 not indexed yet, 0 indexed", and `daily_sales` is listed with **new**. Tick it and select **Index 1 table**. The book did not find why the two differ.
 
    ![Table Indexing scans the StarRocks database and finds one new table.](images/23-07-indexing-scan-sales.png)
 
@@ -127,7 +129,7 @@ A table is served only once it is indexed (Chapter 19). **Table Indexing** shows
 
    ![RisingWave's materialized view, indexed by name.](images/23-09-indexing-risingwave-view.png)
 
-5. **Index all tables** "scans all databases registered on the project in the background and refreshes what the permission and lock screens know". The book pressed it after all fifteen databases were registered. A table appears under the button, with the headings **Database**, **Tables indexed**, **Started**, **Ended** and **Error**. It has one row per type, not per database: `clickhouse`, `postgres`, `mysql` and `mariadb`, each with 0 under **Tables indexed**, a start time and an end time of 0001-01-01T00:00:00Z. Under it the page reads "Every database was scanned. Open Table Governance to see each table and open the operations it should allow." The book does not explain these numbers.
+5. **Index all tables** "scans all databases registered on the project in the background and refreshes what the permission and lock screens know". The book pressed it after all fifteen databases were registered. A table appears under the button, with the headings **Database**, **Tables indexed**, **Started**, **Ended** and **Error**. In the book's run, with every database stored under one of four types, it had one row per type, not per database: `clickhouse`, `postgres`, `mysql` and `mariadb`, each with 0 under **Tables indexed**, a start time and an end time of 0001-01-01T00:00:00Z. Under it the page reads "Every database was scanned. Open Table Governance to see each table and open the operations it should allow." The book does not explain these numbers.
 
    ![Index all tables: one row per type, every database scanned.](images/23-10-indexing-all-tables.png)
 
@@ -137,13 +139,13 @@ A table is served only once it is indexed (Chapter 19). **Table Indexing** shows
 
    ![Schema Explorer on the TimescaleDB database: `reading`, found with the filter among the 30 tables the explorer lists.](images/23-11-schema-weather-reading.png)
 
-2. Open **Browse** and scroll the list to `reading`. The rows are six temperature readings from two stations. The line above them is the request that Studio made, and it names the database: `…/auto/v1/acme/people/pg/weather/reading`. After the organization and the project come the **code** of the type, `pg`, the database, `weather`, and the table.
+2. Open **Browse** and scroll the list to `reading`. The rows are six temperature readings from two stations. The line above them is the request that Studio made, and it names the database: `…/auto/v1/acme/people/pg/weather/reading`. After the organization and the project come the type, `timescaledb`, the database, `weather`, and the table. The shots of this section show the older paths, here `…/pg/weather/reading`.
 
-   ![Browse reads the TimescaleDB table: the path names pg, weather and reading.](images/23-12-browse-weather.png)
+   ![Browse reads the TimescaleDB table, in the older run: the path names pg, weather and reading.](images/23-12-browse-weather.png)
 
-3. Choose `orders` in the chip. TiDB was registered as **MySQL**, so the code is `ms`: `…/ms/orders/customer_order`. Pick the table again in the list: right after a change of database, the rows on the right still belong to the table you had open before, shown under the new database's address, and picking a table replaces them. The chip is in the top bar of every page. On Browse, the column headings of the rows sit at the same height as one row of the chip's list, and the book could not click that row (`hotel` in the book's run); the same chip opened on Home had no such problem.
+3. Choose `orders` in the chip. TiDB is registered as **TiDB**, so the path carries `tidb`: `…/tidb/orders/customer_order`. Pick the table again in the list: right after a change of database, the rows on the right still belong to the table you had open before, shown under the new database's address, and picking a table replaces them. The chip is in the top bar of every page. On Browse, the column headings of the rows sit at the same height as one row of the chip's list, and the book could not click that row (`hotel` in the book's run); the same chip opened on Home had no such problem.
 
-   ![The same page on TiDB: the code is ms.](images/23-13-browse-orders.png)
+   ![The same page on TiDB, in the older run: the code is ms.](images/23-13-browse-orders.png)
 
 4. Choose `library`, the MariaDB database: the code is `ma`, and the table is `loan`.
 
@@ -163,21 +165,21 @@ A table is served only once it is indexed (Chapter 19). **Table Indexing** shows
 
    ![The StarRocks table.](images/23-18-browse-sales.png)
 
-8. `rides`, the SingleStore database, reads without any indexing step of the book's: five trips, in the code `ms`, under `…/ms/rides/trip`. The engine gives the rows grouped by rider, not by `id`, and the page says "no default ordering".
+8. `rides`, the SingleStore database, reads without any indexing step of the book's: five trips, under `…/singlestore/rides/trip`. The engine gives the rows grouped by rider, not by `id`, and the page says "no default ordering".
 
-   ![The SingleStore table: the code is ms, and the database is rides.](images/23-19-browse-rides.png)
+   ![The SingleStore table, in the older run: the code is ms, and the database is rides.](images/23-19-browse-rides.png)
 
 9. `bookshop`, `invoices`, `payments`, `webshop`, `helpdesk` and `accounts` were read the same way, and the book shows no shot of them.
 
 ## The same page for every engine
 
-Open **Auto API** with `accounts` active. The list is the Vitess database's: one table, `customer`, and four endpoints. `GET` answers any role; `POST`, `PUT` and `DELETE` are **locked**, because a table indexed for the first time is created locked (Chapter 18). The request line reads `…/ms/accounts/customer`.
+Open **Auto API** with `accounts` active. The list is the Vitess database's: one table, `customer`, and four endpoints. `GET` answers any role; `POST`, `PUT` and `DELETE` are **locked**, because a table indexed for the first time is created locked (Chapter 18). The request line reads `…/vitess/accounts/customer` (the shot has the older `ms`).
 
 ![Auto API on the Vitess database: the verbs, and the locks of a newly indexed table.](images/23-20-auto-api-accounts.png)
 
 ## When a database is down
 
-While the server was small, the book had four containers stopped to make room for StarRocks: YugabyteDB, Vitess, CockroachDB and RisingWave. Their rows stayed on the project. A **Probe** in that state:
+While the server was small, the book had four containers stopped to make room for StarRocks: YugabyteDB, Vitess, CockroachDB and RisingWave. Their rows stayed on the project. This section is how v0.189.0, which read the list one type at a time, showed it. Studio now reads the whole list in one call, so it writes no line for a single type, and the book has not stopped an engine since to see what the page shows instead. A **Probe** in that state:
 
 - the Vitess row, `accounts`, reads **no**;
 - with three PostgreSQL-type engines stopped, the PostgreSQL probe ran out of time: an orange line reads "PostgreSQL could not be read: {"error":"Get … context deadline exceeded"}", and the page lists only the rows of the other three types, MySQL, MariaDB and ClickHouse, all **yes** but `accounts`.
@@ -188,22 +190,22 @@ The probe still answered for the types it could read. It was slow: the page show
 
 ## A smaller project on your own Mac
 
-The fourteen databases above ran on the book's gateway. The same idea fits on the Mac that runs Studio: the book's local Core, the project's own database `acme`, and four containers beside it, five databases of four types. This section runs on the local Core, not on the gateway: Studio signed in to it as in Chapter 3, with **Direct to Core**, as `john.doe` in **acme · People**, space **dev** (Chapter 5). The shots are of Studio's web page, which is the same application as the desktop one (Appendix C).
+The fourteen databases above ran on the book's gateway. The same idea fits on the Mac that runs Studio: the book's local Core, the project's own database `acme`, and four containers beside it, five databases of five types. The run, on v0.189.0, stored `metrics` as PostgreSQL, so its shots show four. This section runs on the local Core, not on the gateway: Studio signed in to it as in Chapter 3, with **Direct to Core**, as `john.doe` in **acme · People**, space **dev** (Chapter 5). The shots are of Studio's web page, which is the same application as the desktop one (Appendix C).
 
 The containers run on the Mac and publish their ports to it. The Core reaches them at `host.docker.internal`, Docker's name for the Mac.
 
-| Database | Engine | Version | Host and port | **Type** picked |
+| Database | Engine | Version | Host and port | **Type** to pick |
 |---|---|---|---|---|
-| `metrics` | TimescaleDB | 2.31.0 | `host.docker.internal:5433` | PostgreSQL |
+| `metrics` | TimescaleDB | 2.31.0 | `host.docker.internal:5433` | TimescaleDB |
 | `shop` | MySQL | 8.4.13 | `host.docker.internal:3306` | MySQL |
 | `shop` | MariaDB | 11.8.9 | `host.docker.internal:3307` | MariaDB |
 | `events` | ClickHouse | 26.10.3.7 | `host.docker.internal:9000` | ClickHouse |
 
 Each has a read-only login, `studio_demo`, made with the engine's own client, and each was added as in "Add the first database": **Databases** → **Add database**, the type, the host, the port, the login and the database name. Two of the databases are called `shop`.
 
-1. Open **Projects**. The card of **People** lists its connections as chips, each with a type and a name: `PostgreSQL · acme`, `PostgreSQL · metrics`, `MySQL · shop`, `MariaDB · shop` and `ClickHouse · events`.
+1. Open **Projects**. The card of **People** lists its connections as chips, each with a type and a name: `PostgreSQL · acme`, `TimescaleDB · metrics`, `MySQL · shop`, `MariaDB · shop` and `ClickHouse · events`.
 
-   ![Projects: the People card with five databases of four types.](images/23-22-projects-five-databases.png)
+   ![Projects in the older run: the People card with five databases of four types.](images/23-22-projects-five-databases.png)
 
 2. Select the arrow at the start of the card. Under its roles, "Connections (5)" lists each connection: its host, user, SSL mode, pool and timeouts. Passwords show as dots; **Reveal passwords** shows them, and the book did not select it.
 
@@ -229,6 +231,6 @@ Each has a read-only login, `studio_demo`, made with the engine's own client, an
 
 ## Exercises
 
-1. On **Databases**, tick **Probe**. For each of the MySQL rows, name the engine behind it from its **Hosts** column.
+1. On **Databases**, tick **Probe**. For each row, check that its **Engine** matches the container named in its **Hosts** column.
 2. Choose `library` in the chip, open **Browse**, and read the request line. Which code does it carry, and which type was chosen when the database was added?
 3. On **Table Indexing**, scan `weblogs`. Which line says how many tables it holds and how many are indexed?

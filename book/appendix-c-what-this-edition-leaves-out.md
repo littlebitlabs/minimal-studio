@@ -1,6 +1,6 @@
 # Appendix C. What this edition leaves out
 
-The book was written by running Studio v0.189.0 against a fresh Core. What it did not run, it does not claim. Each item names why.
+The book was written by running Studio v0.189.0 against a fresh Core. What it did not run, it does not claim. Each item names why. The text was later corrected against the release notes and source of v0.193.0 (see the preface); what those corrections describe was not run for this book.
 
 ## Not run
 
@@ -36,7 +36,7 @@ Some steps of the book's run were done outside the window that the chapter shows
 
 - the `mcp:` sign-in needs a server key typed by a person (Chapter 17);
 - switching the MCP door on for the `prod` space is a setting of the Core that Studio does not offer (Chapter 17);
-- the schema roles and the database roles are granted by a provisioner, in a second Studio (Chapter 15);
+- the schema roles and the database roles are granted by a provisioner, in a second Studio (Chapter 15); in v0.193.0 the schema roles are granted on **Provisioning**, from an ordinary sign-in;
 - the throwaway logins that the create and drop dialogs use were made on the book's own Postgres server, the Core was restarted once, and the results of the create and the drop were read on that server (Chapter 16);
 - the authenticator of the gateway's administrator was added by its owner in the identity provider's console (Chapter 4);
 - the containers of Chapter 23 were started and loaded on the gateway's server with Docker and the engines' own clients (Appendix D);

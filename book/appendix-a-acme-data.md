@@ -168,7 +168,7 @@ Two parts of the schema matter to the administrator's chapters: `salary` is the 
 
 ## The definition
 
-The whole of **pending-leave**, as the **Editor** tab of Chapter 9 shows it after its version 1.1 and its attributes are saved. The password is the mask the Core shows in place of the real one, and the documentation is stored encoded, as the editor shows it.
+The whole of **pending-leave**, as the **Editor** tab of Chapter 9 shows it after its version 1.1 and its attributes are saved. The password is the mask the Core shows in place of the real one, and the documentation is stored encoded, as the editor shows it. This is the v0.189.0 form: v0.193.0 writes only `type` and `name` under `database` unless you untick **Use the registered database login** (Chapter 25).
 
 ```yaml
 config:

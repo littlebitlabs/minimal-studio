@@ -23,7 +23,7 @@
 | Permission Templates | GOVERNANCE | Roles per channel and verb | 18 |
 | Table Governance | GOVERNANCE | Template, locks, visibility and scope per table | 18 |
 | Readiness | GOVERNANCE | Advice on what is not yet safe | 16 |
-| Provisioning | SYSTEM | The operator's page | 15 |
+| Provisioning | SYSTEM | The operator's page, used from an ordinary sign-in with the server key (a `sys:` sign-in gets only its own list of organizations) | 15 |
 | Activity | SYSTEM | Every call, newest first | 20 |
 | MCP | SYSTEM | The door's tools | 17, 30 |
 | Settings | SYSTEM | Connection, profile, assistant, MCP, look | 20, 21 |
@@ -47,11 +47,11 @@
 | Status | Where | Meaning |
 |---|---|---|
 | 200 | Auto API, Custom API | Served; a Custom API step that answers a text or a number from an Expr is served as `{}` (Chapter 26) |
-| 200 with `isError` | MCP door | A session problem: no `X-Session-Id`, a session that does not exist, or a role that may not write sessions. The text of the result says which, and the tool did not run (Chapter 30) |
+| 200 with `isError` | MCP door | A session problem: no `X-Session-Id`, a session that does not exist, or a role that may not write sessions (Core 0.69.2 lets a read role open one). The text of the result says which, and the tool did not run (Chapter 30) |
 | 201 | Auto API insert, Custom API POST | The row was inserted; the answer is `rows_affected` (Chapter 24), or the result of the steps (Chapter 25) |
 | 400 | Schema Changes, Deploy and Update of a definition | The statement is refused before it runs, for example `DROP DATABASE` (Chapter 19); or the definition does not compile: "ERROR COMPILING DEFINITION YAML", with two statements in a SQL step, a Lua or Starlark source that does not compile, or a `let` block (Chapters 25, 26) |
-| 401 | MCP door | The token does not resolve to an active, unexpired grant: it was deleted or has expired, or the URL names a door of another Core, so check the URL first (Chapters 17, 30); or no token was sent, or its key type lacks Create (Chapter 30) |
-| 403 | Databases, Schema Explorer, Table Indexing, MCP door | A role is missing: the project's schema roles, the token's owner, or the space is not open to MCP (Chapters 6, 15, 16, 17) |
+| 401 | MCP door | The token does not resolve to an active, unexpired grant: it was deleted or has expired, or the URL names a door of another Core, so check the URL first (Chapters 17, 30); or no token was sent, or, on a Core older than 0.67.1, its key type lacks Create (Chapter 30) |
+| 403 | Databases, Schema Explorer, Table Indexing, MCP door | A role is missing: the project's schema roles, the token's owner (with an agent prefix), or the space is not open to MCP (Chapters 6, 15, 16, 17) |
 | 406 | Auto API read | The page number is too large: a read cannot skip past row 10,000,000, so filter on the last key seen (Chapter 29) |
 | 417 | Custom API, Auto API read and insert | The definition or its version was not found (Chapter 9); the inserted row does not name `id`, so put `"id": null` (Chapter 24); a read names a column the table does not have, such as `count(*)` (Chapter 29) |
 | 424 | New project, Auto API insert, Custom API call | The Core could not open the connection; the engine's own message follows, for example that a password is missing (Chapter 5); or a date was sent without a zone (Chapter 24); or a call failed: "could not execute URI", and `details` names the step, the field that was not sent, the script's error or the database's (Chapters 25 to 27) |
@@ -60,14 +60,18 @@
 
 ## Engines, types and codes
 
-| **Type** in Add database | Code in the Auto API path | Engines the book registered (Chapter 23) |
-|---|---|---|
-| PostgreSQL | `pg` | PostgreSQL, TimescaleDB, Citus, CockroachDB, YugabyteDB, RisingWave |
-| MySQL | `ms` | MySQL, Percona Server, Vitess, TiDB, StarRocks, SingleStore |
-| MariaDB | `ma` | MariaDB |
-| ClickHouse | `ch` | ClickHouse |
+| **Type** in Add database | Type in the Auto API path |
+|---|---|
+| PostgreSQL | `pg` |
+| MySQL | `ms` |
+| MariaDB | `ma` |
+| ClickHouse | `ch` |
+| TimescaleDB, Citus, CockroachDB, YugabyteDB, RisingWave | `timescaledb`, `citus`, `cockroachdb`, `yugabytedb`, `risingwave` |
+| Amazon Aurora MySQL, Percona Server, Vitess, TiDB, SingleStore, StarRocks | `auroramysql`, `percona`, `vitess`, `tidb`, `singlestore`, `starrocks` |
 
-The path is `/minimal/api/rest/auto/v1/<organization>/<project>/<code>/<database>/<table>`.
+Each database is registered under its own type; the last two rows need Minimal 0.63.1 or later (Chapter 23).
+
+The path is `/minimal/api/rest/auto/v1/<organization>/<project>/<type>/<database>/<table>`.
 
 ## Steps of a definition
 
@@ -94,7 +98,7 @@ The path is `/minimal/api/rest/auto/v1/<organization>/<project>/<code>/<database
 | A `let`, `case` or `fnc` block | passes (a yellow line shows in the editor, before Validate) | 400 (the book's `let` block) | |
 | A placeholder in quotes, `'?:id'` | passes | takes it | 424 |
 | An Expr that does not parse | passes | takes it | 424 |
-| A script that returns text, or has no `min_main` | passes | takes it | 424 |
+| A script that returns text, or has no `min_main` | passes (a yellow line shows for a missing `min_main`) | takes it | 424 |
 | A step that reads a missing row, a name that is not defined, or an index out of range | passes | takes it | 424 |
 | A field a body or a query does not send | passes | takes it | 424 |
 | A module that does not compile | | refused when it is created or saved | |
@@ -106,7 +110,7 @@ The path is `/minimal/api/rest/auto/v1/<organization>/<project>/<code>/<database
 |---|---|
 | Server key | The secret that lets Studio call Core as an operator; kept in the keychain on a Mac |
 | `sys:` user ID | A provisioner: creates organizations, nothing inside them |
-| `mcp:` user ID | The identity that must own a token for the MCP door to accept it |
+| `mcp:` user ID | The identity that must own a token for the MCP door to accept it, on a deployment that uses an agent prefix |
 | Session | What an MCP caller opens with `start_ai_session`: every call under it is recorded, and its id travels in the header `X-Session-Id` (Chapter 30) |
 | Template | A named matrix of roles per channel and verb |
 | Lock | A per-verb closure on a table, above the template |

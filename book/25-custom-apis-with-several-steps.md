@@ -7,7 +7,7 @@ Chapter 9 deployed a definition of one SQL step. The `logic` of a definition is 
 ## A new definition
 
 1. Select **Custom API**, then the **+** above the list (its tooltip reads "New definition"). Studio opens an empty definition on the **Form** tab: **IDENTIFIERS** and **DATABASE** say "Inherited from top-bar context" and "Inherited from project DB config", and **LOGIC** holds one sample step, `SELECT * FROM emp LIMIT 5`.
-2. Open the **Editor** tab. The text is the whole definition, with `identifiers`, `permission` and `database` already filled in. Each definition below replaces only the `http` and `logic` blocks. The template leaves `uri` empty: until it holds a path, **Validate** turns the `http` chip red and says "URI is required. Enter a valid endpoint path (e.g. /my/endpoint)."
+2. Open the **Editor** tab. The text is the whole definition, with `identifiers`, `permission` and `database` already filled in. Since v0.193.0 `database` holds only `type` and `name`, because the box **Use the registered database login** in the **DATABASE** section is ticked. Deploying such a definition needs a project schema write role (Chapter 15 grants it) and Minimal 0.65.1; without them, untick the box and type a login of your own. Each definition below replaces only the `http` and `logic` blocks. The template leaves `uri` empty: until it holds a path, **Validate** turns the `http` chip red and says "URI is required. Enter a valid endpoint path (e.g. /my/endpoint)."
 
 ## Two reads, one answer
 
@@ -36,7 +36,7 @@ logic:
     omit: false
 ```
 
-A SQL step is one statement. `?:id` is filled with the caller's `id`; the Core writes a number as it is, and a string as a quoted, escaped value. `omit: false` puts the step's rows in the answer.
+A SQL step is one statement. `?:id` is filled with the caller's `id`. A value that looks like a number is written as a number, even when it was sent as text; any other text is written as a quoted, escaped value. So on Core 0.69.2 `007` reaches the database as `7`. `omit: false` puts the step's rows in the answer.
 
 1. Replace the `http` and `logic` blocks with the text above. Select **Validate**: the seven chips turn green and the line reads "All sections valid — click Deploy".
 

@@ -1,6 +1,6 @@
 # 2. Install and launch
 
-Studio runs as an application on a Mac and as a page in a browser. This chapter starts it either way. On a Mac it stops at the sign-in page, which Chapter 3 fills in; in a browser it takes the sign-in through to Home, because the browser's sign-in differs from the Mac's in two places.
+Studio runs as an application on a Mac and as a page in a browser. This chapter starts it either way. On a Mac it stops at the sign-in page, which Chapter 3 fills in; in a browser it takes the sign-in all the way through, because the browser's shots show things the Mac's shots do not.
 
 > **Setup.** A Mac for the desktop application, or any current browser for the web page. For either, you need the address of a Core and its server key; Chapter 3 uses them.
 
@@ -10,7 +10,7 @@ Studio runs as an application on a Mac and as a page in a browser. This chapter 
 
 2. Open the zip. It holds one application, `minimal-studio.app`. Move it to **Applications**.
 
-3. Open it. The window is called **Minimal Studio**. The first page is the sign-in page of Chapter 3, with its two tabs, **Gateway** and **Direct to Core**, and a line at the foot naming the version and the mode: "v0.189.0 · desktop".
+3. Open it. The window is called **Minimal Studio**. The first page is the sign-in page of Chapter 3, with its two tabs, **Gateway** and **Direct to Core**, and a line at the foot naming the version and the mode: "v0.189.0 · desktop" in the shot.
 
    ![Studio's first page on a Mac: sign in, with the version at the foot.](images/03-01-sign-in-gateway.png)
 
@@ -20,15 +20,15 @@ The book's shots are taken at one window size, 1600 by 900 points, in the light 
 
 ## In a browser
 
-1. Open the address of the web build that your administrator publishes. The sign-in page is the page of the Mac app without a title bar, and its foot reads only the version, "v0.189.0": a browser shows no mode after it.
+1. Open the address of the web build that your administrator publishes. The sign-in page is the page of the Mac app without a title bar, and its foot ends with the version, "v0.189.0" in the shot: a browser shows no mode after it.
 
    ![The sign-in page in a browser.](images/02-02-web-sign-in-gateway.png)
 
-2. Select **Direct to Core**. The form is the one of Chapter 3, with one addition above **Continue**: "I agree to the Terms of Service, Privacy Policy and Consent Notice." The same line sits under the **Gateway** form. **Continue** stays grey until the box is ticked, whatever else you have typed. The box is yours to tick; the book does not do it for you.
+2. Select **Direct to Core**. The form is the one of Chapter 3, with one addition above **Continue**: "I agree to the Terms of Service, Privacy Policy and Consent Notice." The same line sits under the **Gateway** form. **Continue** stays grey until the box is ticked, whatever else you have typed. The box is yours to tick; the book does not do it for you. The line is not the browser's alone: a Mac that has not yet agreed to the terms shows it too.
 
    ![Direct to Core in a browser: the form and the consent line.](images/02-03-web-sign-in-direct.png)
 
-3. Fill the form as in Chapter 3, with one difference: the book's browser run signs in as the provisioner of Chapter 5, `sys:setup`, because it grants the schema roles of Chapter 15. The address is tagged **Reachable**; the user ID and its role sit under **Identity options**.
+3. Fill the form as in Chapter 3, with one difference: the book's browser run signs in as the provisioner of Chapter 5, `sys:setup`. The address is tagged **Reachable**; the user ID and its role sit under **Identity options**.
 
    ![The form with the address and the user ID filled in.](images/02-04-web-form-filled.png)
 
@@ -40,9 +40,9 @@ The book's shots are taken at one window size, 1600 by 900 points, in the light 
 
    ![Pick your workspace in a browser.](images/02-06-web-pick-workspace.png)
 
-6. **Home** is the page of the Mac app, with a bar at the foot: "Minimal Studio collects anonymous usage analytics to help improve the product. No API keys, query results, or personal data are ever sent.", with **Got it**. Its tiles read differently only because this sign-in is the provisioner's: **Govern** reads "Couldn't be checked." and a card offers "Connect an AI provider". The pages that follow are the same as on the Mac.
+6. Select **Open Studio**. A `sys:` sign-in does not reach **Home**: Studio opens one screen, **Organizations**, with **New Org**, each organization's ID, **Status**, **DDL roles**, **Delete** and **Sign out** (Chapter 5). The shot shows v0.189.0, which opened **Home** for `sys:setup` too. An ordinary user ID reaches **Home**, the page of the Mac app. There, on the Mac and in a browser, a bar at the foot reads "Minimal Studio collects anonymous usage analytics to help improve the product. No API keys, query results, or personal data are ever sent.", with **Decline** and **Accept**, until you choose.
 
-   ![Home in a browser, signed in as the provisioner.](images/02-07-web-home.png)
+   ![v0.189.0: Home in a browser, signed in as the provisioner.](images/02-07-web-home.png)
 
 In a browser Studio's own note says the key is kept for the tab; Chapter 21 shows what the book's run found.
 

@@ -6,7 +6,7 @@
 
 ## The page
 
-1. Select **Conversation** in the sidebar, under **BUILD**. A **SESSIONS** list sits on the left and reads "No sessions yet — Start a conversation to create one". The heading reads **Conversation**, with two badges: **MCP · 19 tools** and **Access token ready**. The **MCP** page counts 115 tools for the same door; this page does not say why it counts 19.
+1. Select **Conversation** in the sidebar, under **BUILD**. A **SESSIONS** list sits on the left and reads "No sessions yet — Start a conversation to create one". The heading reads **Conversation**, with two badges: **MCP · 19 tools** and **Access token ready**. The **MCP** page counts every tool of the same door, 116 on Core 0.69.2 (115 on the book's Core); this page does not say why it counts 19.
 
 2. The middle of the page reads "How can Minimal help?" and "Ask anything — Auto API, Custom API, Apps, schema. A session walks from schema to a deployed, tested API." Four starting points are named after a table of the workspace: "What columns does `holiday` have?", "Show me rows from `holiday`", "Build an Auto API for `employee`" and "Create an Insight App from `employee`".
 

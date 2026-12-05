@@ -2,13 +2,13 @@
 
 The Auto API serves tables as they are. A Custom API serves what you write: one YAML document, called a definition, that names a path and a method and lists the steps that run when it is called. This chapter builds Acme's: **pending-leave**, a GET that counts the leave requests still awaiting approval, by department. It writes the definition in Studio's editor, checks it, deploys it, calls it, changes it, and reads its history.
 
-> **Setup.** The workspace of Chapter 5, with the feature `leave` picked: Studio signed in as `john.doe` in **acme · People**, **dev · leave**. You also need the password of the `acme_app` login of Appendix A.
+> **Setup.** The workspace of Chapter 5, with the feature `leave` picked: Studio signed in as `john.doe` in **acme · People**, **dev · leave**. A definition now uses the project's registered database login, which needs Core 0.65.1 or later and a schema write role on the project: grant it first (Chapter 15, **As the provisioner**). You need the password of the `acme_app` login of Appendix A only for a definition that carries its own login.
 
 ## A new definition
 
 All the steps of this chapter happen in the Studio window.
 
-1. Select **Custom API** in the sidebar, under **BUILD**. The list on the left, **CUSTOM API**, reads "No definitions yet" and counts "0 deployed" at its foot. The right of the page opens a **New Definition**, already written from the workspace: its **identifiers** are the IDs of the organization, the project, the feature and the space, and `user_id: "john.doe"`; its **database** is the project's connection to `acme`, with the password shown as a mask. Four tabs, **Editor**, **Form**, **History** and **Try**, sit above the document, and the size in bytes, out of 16384, sits beside **Validate** and **Deploy**.
+1. Select **Custom API** in the sidebar, under **BUILD**. The list on the left, **CUSTOM API**, reads "No definitions yet" and counts "0 deployed" at its foot. The right of the page opens a **New Definition**, already written from the workspace: its **identifiers** are the IDs of the organization, the project, the feature and the space, and `user_id: "john.doe"`; its **database** names the project's database, `acme`, by type and name. Four tabs, **Editor**, **Form**, **History** and **Try**, sit above the document, and the size in bytes, out of 16384, sits beside **Validate** and **Deploy**. The shot shows v0.189.0's longer **database** block, with a masked password.
 
    ![A new definition, written from the workspace.](images/09-01-new-definition.png)
 
@@ -20,9 +20,9 @@ All the steps of this chapter happen in the Studio window.
 
    ![Every section of the document passes Validate.](images/09-03-validated.png)
 
-4. Select **Deploy**. Studio refuses before sending anything: "The password is hidden and no other definition in this space uses the same database. Type the password into the database block, then save." A definition carries its own connection, and the first one in a space must carry the password too. Open **DATABASE** in the form and type the password of `acme_app` into **Password**.
+4. Open **DATABASE** in the form. **Use the registered database login** is ticked: only the type and the name are saved, the Core connects with what the project registered, and you type no password. Leave it ticked; without the schema write role the Core refuses the deploy. Unticking it shows **Host**, **Port**, **Username** and **Password** for a login of your own, the way to go on a Core older than 0.65.1. If that password is left hidden and no other definition in the space can supply it, Studio refuses before sending anything: "The password is hidden and no other definition in this space uses the same database. Type the password into the database block, then save." The shot shows v0.189.0, where every definition carried its own connection and the book's first **Deploy** met this refusal.
 
-   ![Deploy refused: the first definition in a space needs the database password.](images/09-04-password-hidden.png)
+   ![v0.189.0: Deploy refused over a hidden database password.](images/09-04-password-hidden.png)
 
 5. In the step under **LOGIC**, kind **SQL**, replace the sample query with the one that counts pending requests:
 
@@ -40,9 +40,9 @@ All the steps of this chapter happen in the Studio window.
 
    ![The pending-leave definition, deployed, in the Form tab.](images/09-05-definition-form.png)
 
-6. Select **Editor**. The document reads as the Core stores it: its sections in alphabetical order, from **config** to **permission**, indented by four spaces, and the password as `'********'`. The path you typed is served under the organization's and the project's abbreviations, `acme/people/leave/pending`. Appendix A prints the document as it stands at the end of this chapter, after the update to 1.1 and the attributes, so its version, path and metadata differ from this first deploy.
+6. Select **Editor**. The document reads as the Core stores it: its sections in alphabetical order, from **config** to **permission**, indented by four spaces. A definition with its own login shows its password as `'********'`, as in the shot; one on the registered login holds no password. The path you typed is served under the organization's and the project's abbreviations, `acme/people/leave/pending`. Appendix A prints the document as it stands at the end of this chapter, after the update to 1.1 and the attributes, so its version, path and metadata differ from this first deploy.
 
-   ![The stored definition as YAML, with the password masked.](images/09-06-definition-yaml.png)
+   ![v0.189.0: the stored definition as YAML, with the password masked.](images/09-06-definition-yaml.png)
 
 ## Try it
 
@@ -62,7 +62,7 @@ All the steps of this chapter happen in the Studio window.
 
    ![The history of a definition with one version.](images/09-09-history-one.png)
 
-2. Select **Form**, change **ver** to `1.1`, select **Validate**, then **Update**. A message reads "Definition updated successfully", and the list shows `v1.1`. The header keeps reading `v1.0` until you open the definition again. No password was typed this time: the space already holds a definition with this connection, and its stored password is kept.
+2. Select **Form**, change **ver** to `1.1`, select **Validate**, then **Update**. A message reads "Definition updated successfully", and the list shows `v1.1`. The header keeps reading `v1.0` until you open the definition again. No password is typed this time either. (The book's definition carried its own login, and its stored password was kept.)
 
    ![The definition updated to version 1.1.](images/09-10-updated.png)
 
@@ -120,10 +120,10 @@ flowchart LR
 
 *A call to pending-leave: the permission check, then the one step.*
 
-A definition holds six required sections: **identifiers**, which must match the caller's workspace; **permission**, the roles that may call it; **http**, its method, path and version; **logic**, the steps; **config**; and **database**, its own connection. Each step's result is kept by its position, `step_0`, `step_1` and on, for the steps after it, and every step not marked **omit** appears in the response. Chapter 25 builds definitions of several steps, Chapter 26 writes the script steps, and Chapter 27 loads modules from them. Volume 2, chapter 1 of the Book of Minimal sets out every section, every step kind and the whole life of a definition on the wire.
+A definition holds six required sections: **identifiers**, which must match the caller's workspace; **permission**, the roles that may call it; **http**, its method, path and version; **logic**, the steps; **config**; and **database**, which names a registered database or carries a connection of its own. Each step's result is kept by its position, `step_0`, `step_1` and on, for the steps after it, and every step not marked **omit** appears in the response. Chapter 25 builds definitions of several steps, Chapter 26 writes the script steps, and Chapter 27 loads modules from them. Volume 2, chapter 1 of the Book of Minimal sets out every section, every step kind and the whole life of a definition on the wire.
 
 ## Exercises
 
-1. Open **Editor** and find the SQL step. Check that the password reads `'********'`, and read the path under **http**, **uri**.
+1. Open **Editor** and find the SQL step. Check what **database** holds, and read the path under **http**, **uri**.
 2. On **Try**, select **Try it** and switch to **Grid**. Check the count of rows and the department with the fewest pending requests.
 3. On **History**, select **Refresh** and count the entries. Check which of them read **Active**.
