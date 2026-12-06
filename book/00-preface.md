@@ -31,9 +31,9 @@ Acme's workspace is the organization **Acme Corporation**, its project **People*
 
 ## The version
 
-The book was written in November 2026 by running builds of Minimal Studio that printed v0.189.0, and its pictures show them. On 2026-12-05 the text was corrected for v0.193.0 from the release notes and the source. The chapters were not run again and no picture was retaken.
+The book was written in November 2026 by running builds of Minimal Studio that printed v0.189.0, and its pictures show them. On 2026-12-05 the text was corrected for v0.193.0, and on 2026-12-06 for v0.193.1, from the release notes and the source. The chapters were not run again and no picture was retaken.
 
-The main changes since the pictures: a `sys:` sign-in has one screen of its own; the AI Assistant picks a model from a row of chips; Activity shows the access token and the MCP tool behind a call; a Custom API uses the project's registered database login; and a bar asks about usage analytics. Where your screen differs from a picture, trust your screen. Studio prints its version at the foot of its sign-in page and in its sidebar.
+The main changes since the pictures: a `sys:` sign-in has one screen of its own; an ordinary sign-in that holds the server key manages organizations and grants schema roles; the AI Assistant picks a model from a row of chips; Activity shows the access token and the MCP tool behind a call; a Custom API uses the project's registered database login; and a bar asks about usage analytics. Where your screen differs from a picture, trust your screen. Studio prints its version at the foot of its sign-in page and in its sidebar.
 
 ## The chapters
 

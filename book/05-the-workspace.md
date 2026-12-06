@@ -73,7 +73,7 @@ Copy the organization's ID with the button beside it: the next sign-in asks for 
 
    ![The connection works; its SSL and pool settings keep their defaults. The password is masked here.](images/05-12-new-project-filled.png)
 
-6. Select **Create**. "Project created" appears, and the list holds **People**, `people`, with its connection, **PostgreSQL · acme**, and the actions **Edit**, **Add database**, **Edit connections** and **History**, then a greyed **Schema roles** and a delete icon (Chapter 15).
+6. Select **Create**. "Project created" appears, and the list holds **People**, `people`, with its connection, **PostgreSQL · acme**, and the actions **Edit**, **Add database**, **Edit connections** and **History**, then **Schema roles** and a delete icon (Chapter 15). The shot shows **Schema roles** greyed; since v0.193.1 a sign-in that holds the server key can use it.
 
    ![The People project with its PostgreSQL connection to acme.](images/05-13-project-created.png)
 

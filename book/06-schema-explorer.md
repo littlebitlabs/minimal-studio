@@ -30,11 +30,11 @@ Only the eight tables are listed: the views of Appendix A are not among the inde
 
 1. Select the tab **Live database**. The line under the tabs says that it reads "from the database itself, not from Minimal's index, so it shows tables Minimal was never told about", and that it needs the project's schema read roles.
 
-2. On a new project the read is refused. A red box reads **THE SERVER REFUSED THIS (HTTP 403)** and "caller does not hold a role permitted to read this database's shape". It adds that a 403 is a role check: the project's schema read roles decide who may read the shape, a new project has nobody in that list, and a provisioner sign-in grants it, under **Projects** and **Schema roles**. The table below reads "Nothing could be read." That last direction is out of date: a `sys:` sign-in no longer reaches **Projects**, and the role is granted from **Provisioning** (Chapter 15).
+2. On a new project the read is refused. A red box reads **THE SERVER REFUSED THIS (HTTP 403)** and "caller does not hold a role permitted to read this database's shape". It adds that a 403 is a role check: the project's schema read roles decide who may read the shape, a new project has nobody in that list, and it is granted with the server key, under **Projects** and **Schema roles** (Chapter 15). The table below reads "Nothing could be read." The shot shows v0.189.0's wording, which named a provisioner sign-in.
 
    ![Live database refused with HTTP 403 on a new project.](images/06-03-live-database-403.png)
 
-Chapter 15 grants those roles with a provisioner's user ID, and the sections below come back to this tab afterwards.
+Chapter 15 grants those roles, and the sections below come back to this tab afterwards.
 
 ## After the grant
 

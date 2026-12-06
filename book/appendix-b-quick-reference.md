@@ -110,6 +110,7 @@ The path is `/minimal/api/rest/auto/v1/<organization>/<project>/<type>/<database
 |---|---|
 | Server key | The secret that lets Studio call Core as an operator; kept in the keychain on a Mac |
 | `sys:` user ID | A provisioner: creates organizations, nothing inside them |
+| `sys:studio` | The user ID Studio sends organization and schema-role changes under, with the server key, when yours does not start with `sys:` |
 | `mcp:` user ID | The identity that must own a token for the MCP door to accept it, on a deployment that uses an agent prefix |
 | Session | What an MCP caller opens with `start_ai_session`: every call under it is recorded, and its id travels in the header `X-Session-Id` (Chapter 30) |
 | Template | A named matrix of roles per channel and verb |

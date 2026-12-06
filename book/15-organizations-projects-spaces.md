@@ -14,11 +14,11 @@ All the steps of this chapter happen in the Studio window, except those of **As 
 
    ![Provisioning: the organizations of the deployment.](images/15-01-provisioning.png)
 
-3. The line under the title says what the page is: "the routes only an operator may call. Every call carries the server key and the sys: user id below." The field **Provisioner user id** holds `sys:studio` for `john.doe`: the page sends that identity, with the server key, which Chapter 4 called a provisioner. **As the provisioner** signs in as one, and uses this page to grant the schema roles.
+3. The line under the title says what the page is: "the routes only an operator may call. Every call carries the server key and the sys: user id below." The field **Provisioner user id** holds `sys:studio` for `john.doe`: the page sends that identity, with the server key, which Chapter 4 called a provisioner. **As the provisioner** signs in as one.
 
 ## Organizations
 
-1. Select **Organizations**, under **WORKSPACE**. "1 organization" lists Acme Corporation, `acme`, **active**, with the administrator's name and email, its address, its ID, and the times it was created and last updated, with `sys:setup` as the one who updated it. **New Org** is greyed, and the note above says why: "Create, status, DDL roles and delete are server-key actions. Needs a user id that starts with sys: (a provisioner)."
+1. Select **Organizations**, under **WORKSPACE**. "1 organization" lists Acme Corporation, `acme`, **active**, with the administrator's name and email, its address, its ID, and the times it was created and last updated, with `sys:setup` as the one who updated it. Since v0.193.1 **New Org**, **Status**, **DDL roles** and the bin are usable by `john.doe`, who holds the server key, and the note above reads "Create, status, DDL roles and delete are sent with the server key as sys:studio." The page then lists every organization of the Core, yours first, and **Edit** works only on the one you are signed in to. The shot shows v0.189.0, where **New Org** was greyed.
 
 2. Read the four role lists at the foot of the row. **Read the org**, **Update the org**, **Delete the org (recorded, not checked)** and **Create projects** are all `admin`; the label of delete adds "(recorded, not checked)". **Create a database** and **Drop a database** read **nobody**: they are set by a provisioner, and until one names a role, nobody holds them.
 
@@ -26,17 +26,17 @@ All the steps of this chapter happen in the Studio window, except those of **As 
 
 ## Projects
 
-1. Select **Projects**. The People project lists its abbreviation, its engine and database, `PostgreSQL · acme`, its description and its ID. The row offers **Edit**, **Add database**, **Edit connections**, **History**, **Schema roles** and delete. **Schema roles** is greyed for `john.doe`: it is the control Chapters 6, 16 and 19 keep running into. A `sys:` sign-in no longer reaches this page; **As the provisioner** grants the same roles from **Provisioning**.
+1. Select **Projects**. The People project lists its abbreviation, its engine and database, `PostgreSQL · acme`, its description and its ID. The row offers **Edit**, **Add database**, **Edit connections**, **History**, **Schema roles** and delete. **Schema roles** is the control Chapters 6, 16 and 19 keep pointing to; **As the provisioner** uses it. The shot shows it greyed, as it was in v0.189.0.
 
 2. Select the arrow at the row's start. The row opens on three role lists, **Read the project**, **Change the project** and **Delete the project**, all `admin`, and two more, **Read the schema** and **Change the schema**, which read **nobody** and are "set by a provisioner". Under them, **Embeddings** reads "off · dimension not set (fixed at 1536)", and **Connections (1)** lists the connection to `acme`: the host and port, the user, the pool of 20 open and 5 idle connections, and the timeouts. The password reads as a mask; **Reveal passwords** is the way to see it.
 
    ![The People project, opened: roles and its one connection.](images/15-03-project-expanded.png)
 
-The two schema lists are the reason Live database, Scan and Schema Changes answer 403 on a new project: nobody holds them yet. They are not a fault; the project is new, and the one who may fill them is a provisioner. The next section fills them.
+The two schema lists are the reason Live database, Scan and Schema Changes answer 403 on a new project: nobody holds them yet. They are not a fault; the project is new, and filling them takes the server key. The next section fills them.
 
 ## As the provisioner
 
-A provisioner is a sign-in whose user ID starts with `sys:`. Sign out and sign in again as `sys:setup`, as Chapter 5 did, or open a second Studio in a browser, which is what the book did (Chapter 2). Studio changed here after the book's run: a `sys:` sign-in now gets one screen only, and the schema roles are granted from **Provisioning**. The shots of this section show v0.189.0, where the provisioner also walked **Projects** and **Provisioning**.
+A provisioner is a sign-in whose user ID starts with `sys:`. Sign out and sign in again as `sys:setup`, as Chapter 5 did, or open a second Studio in a browser, which is what the book did (Chapter 2). Studio changed here after the book's run: a `sys:` sign-in now gets one screen only, and the schema roles are granted from an ordinary sign-in, on **Projects**. The shots of this section show v0.189.0, where the provisioner also walked **Projects** and **Provisioning**.
 
 1. The one screen is **Organizations**, with no sidebar: **New Org** at the top, and on each organization its ID, **Status**, **DDL roles** and **Delete**. There is no **Edit**: an ordinary user changes an organization's details.
 
@@ -60,13 +60,15 @@ A provisioner is a sign-in whose user ID starts with `sys:`. Sign out and sign i
 
    The book put both lists back to "nobody" when Chapter 16 was done, so the other shots of this chapter read "nobody".
 
-3. Grant the schema roles from an ordinary sign-in. Sign out, sign in as `john.doe`, open **Projects** and copy the ID of **People**. Then open **Provisioning**: its **Provisioner user id**, `sys:studio`, goes with the call, beside the server key.
+3. Grant the schema roles from an ordinary sign-in. Sign out, sign in as `john.doe`, open **Projects** and select **Schema roles** on **People**. The dialog **Schema roles of People** says, among other things, "Saved with the server key as sys:studio."
+
+4. Type `admin` into **Change the schema** and into **Read the schema**, pressing `Enter` after each, and select **Save roles**: "Schema roles saved".
+
+   **Provisioning** makes the same grant by project ID: the key icon on Acme's row, **Schema (project)**, the ID in **Project id**, the roles, and **Apply**.
 
    ![v0.189.0: Provisioning as sys:setup.](images/15-10-provisioning-as-provisioner.png)
 
-4. Select the key icon on Acme's row. In the dialog **Database roles of Acme Corporation**, select **Schema (project)**, paste the ID into **Project id**, type `admin` into **schema_read_roles** and into **schema_write_roles**, and select **Apply**: "Schema roles saved".
-
-The next four shots show how v0.189.0 did the same, from **Projects** and its **Schema roles** dialog. A `sys:` sign-in no longer reaches that page, and the button stays greyed for an ordinary user.
+The next four shots show the same dialog in v0.189.0, opened by a `sys:` sign-in, which no longer reaches **Projects**.
 
 ![v0.189.0: Projects as the provisioner, with History and Schema roles live.](images/15-05-projects-as-provisioner.png)
 

@@ -8,11 +8,11 @@ A database is registered on a project: the host, the login and the pool that the
 
 1. Select **Databases**, under **DATA**. The line under the title reads "Reading needs the project's schema read roles. Creating a database needs the organization's database create roles, dropping one its database drop roles." Above the list, four controls: **Test connection**, **Refresh**, **Add database** and **Create database**.
 
-2. In the list, a red panel is headed "THE SERVER REFUSED THIS (HTTP 403)" over "caller does not hold a role permitted to read this database's shape", and explains: "A 403 is a role check: the project's schema_read_roles decide who may do this. A new project has nobody in that list — a provisioner sign-in grants it (Projects → Schema roles)." with a link, **Open Projects**. The list reads "No registered databases", though `acme` is registered: the page cannot read it back.
+2. In the list, a red panel is headed "THE SERVER REFUSED THIS (HTTP 403)" over "caller does not hold a role permitted to read this database's shape", and explains: "A 403 is a role check: the project's schema_read_roles decide who may do this. A new project has nobody in that list — grant it with the server key (Projects → Schema roles)." with a link, **Open Projects**. (The shot shows v0.189.0's wording, which named a provisioner sign-in.) The list reads "No registered databases", though `acme` is registered: the page cannot read it back.
 
    ![Databases: the 403 of a project with no schema read roles.](images/16-01-databases-403.png)
 
-The 403 is the Core's design, not a Studio fault: the roles that decide it are the project's schema read roles, which Chapter 15 showed empty. Chapter 15 also grants them. The red panel still points to **Projects → Schema roles**, which a `sys:` sign-in can no longer reach; in v0.193.0 the grant is made on **Provisioning**.
+The 403 is the Core's design, not a Studio fault: the roles that decide it are the project's schema read roles, which Chapter 15 showed empty. Chapter 15 also grants them. The red panel points to **Projects → Schema roles**, where a sign-in that holds the server key can grant it.
 
 ## After the grant
 
@@ -44,7 +44,7 @@ The password field is the one place the book does not type for you: type it your
 
    ![Create a database: a privileged login used once, a project login kept.](images/16-03-create-database.png)
 
-3. The dialog needs the organization's create roles, which read **nobody** until a provisioner names one; Chapter 15 shows where (in v0.193.0 it is **DDL roles** on the provisioner's list of organizations). The book gave `admin` the create role, and the drop role for **Drop it**, and put both back afterwards.
+3. The dialog needs the organization's create roles, which read **nobody** until a provisioner names one; Chapter 15 shows where (**DDL roles**, on **Organizations**). The book gave `admin` the create role, and the drop role for **Drop it**, and put both back afterwards.
 
 ### Create one
 

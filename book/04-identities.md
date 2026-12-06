@@ -10,6 +10,8 @@ All the steps of this chapter happen in the Studio window.
 
 1. On **Home**, select **New Org** in the row **Create an organization**. Studio opens **Organizations**, which reads "0 organizations". The button **+ New Org** at the top right is greyed out, and the note under the title says "Create, status, DDL roles and delete are server-key actions. Needs a user id that starts with sys: (a provisioner)." A box under the note reads "an org id is needed to get details": there is no organization yet to show. A second, smaller line under it, "The table is not catalogued, the engine is not supported, or a value could not be encrypted. Index the table first.", belongs to a table error and means nothing on this page.
 
+   That is v0.189.0. Since v0.193.1 **+ New Org** is usable by `john.doe`, who holds the server key, and the note reads "Create, status, DDL roles and delete are sent with the server key as sys:studio."
+
    ![Organizations with no organization; New Org is unavailable to john.doe.](images/04-01-organizations-admin.png)
 
 A server key and any user ID make a full administrator of everything inside an organization. Creating the organization itself is a separate power, provisioning, and it belongs to a user ID that starts with `sys:`, such as `sys:setup`. A provisioning login can create and manage organizations but nothing inside them. Chapter 5 signs in as `sys:setup` to create Acme's organization, then comes back as `john.doe` to work inside it.
@@ -106,6 +108,6 @@ A server key answers for the whole Core, so Studio can check it, and the user ID
 
 ## Exercises
 
-1. Signed in as `john.doe`, open **Organizations**. Check that **+ New Org** is unavailable and read the note that says who may create an organization.
+1. Signed in as `john.doe`, open **Organizations** and read the note under the title. Check which user ID a new organization would be created as.
 2. On the sign-in page, open **Use a developer token instead** and check the note under **Use token**. Then select **Direct to Core**, **My proxy sends my identity**, and check that **Server key** is gone and that the summary of **Identity options** names the role `users`.
 3. Sign in through a gateway you can reach. Open **Settings → Connection** and read the line under **Second factor**, the expiry of the token, and the note about the server key. If an admin screen is locked, follow "When the admin screens are locked" and read the line again.

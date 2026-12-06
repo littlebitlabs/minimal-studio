@@ -246,7 +246,7 @@ The probes below use a throwaway definition, `scratch/probe`: a SQL step, `SELEC
 
    Test the row first: add `if row == nil then return {} end` after `local row = step_0[1]`. Employee `99999` now answers `{}`, and employee `7` answers `{"name": "Margaret O'Brien"}` (the book did not picture these two).
 
-3. **A Starlark step with no `min_main`.** Between the second and third card of a longer definition (Chapter 25's `leave/headroom`) Studio's grey line says, for Starlark, "result pre-seeded with this output". On this Core a step of `result = {"a": 1}` deploys, and the call answers 424: `script step defines no min_main function`. Define `min_main` and return the map. Since v0.193.0 the editor also warns about it in yellow: "Step 1: a lark step needs a min_main function that returns a map."
+3. **A Starlark step with no `min_main`.** Between the second and third card of a longer definition (Chapter 25's `leave/headroom`) Studio's grey line reads "Starlark: step_1 · Expr: step_1": a Starlark step reads the earlier result under that name. (Before v0.193.1 the line spoke of a result "pre-seeded", which is not how a step works.) On this Core a step of `result = {"a": 1}` deploys, and the call answers 424: `script step defines no min_main function`. Define `min_main` and return the map. Since v0.193.0 the editor also warns about it in yellow: "Step 1: a lark step needs a min_main function that returns a map."
 
    ![A Starlark step that sets result and defines nothing.](images/26-17-lark-no-min-main.png)
 
