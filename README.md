@@ -24,7 +24,7 @@ Use an agent that runs on your machine: Claude Code, Cursor, Codex, GitHub Copil
 
 ## Download Minimal Studio
 
-The desktop and web app itself (not the agent skill) is under [`releases/v0.193.0-2026-12-05/`](releases/v0.193.0-2026-12-05/): macOS (Apple Silicon and Intel), Windows, Linux and a static web build, each checked against `SHA256SUMS.txt` and its GPG signature `SHA256SUMS.txt.asc`. The same files are also attached to the [GitHub release](../../releases/tag/v0.193.0-2026-12-05). The [Littlebit Labs artifacts registry](https://artifacts.littlebitlabs.com/littlebitlabs/-/packages/generic/minimal-studio) and its one-line installer for the Mac build (no Apple signature needed) still serve the previous release, v0.192.0:
+The desktop and web app itself (not the agent skill) is under [`releases/v0.193.1-2026-12-06/`](releases/v0.193.1-2026-12-06/): macOS (Apple Silicon and Intel), Windows, Linux and a static web build, each checked against `SHA256SUMS.txt` and its GPG signature `SHA256SUMS.txt.asc`. The same files are also attached to the [GitHub release](../../releases/tag/v0.193.1-2026-12-06). The [Littlebit Labs artifacts registry](https://artifacts.littlebitlabs.com/littlebitlabs/-/packages/generic/minimal-studio) and its one-line installer for the Mac build (no Apple signature needed) still serve an older release, v0.192.0:
 
 ```bash
 curl -fsSL --proto '=https' --proto-redir '=https' \
@@ -91,7 +91,7 @@ sha256sum -c --ignore-missing SHA256SUMS.txt     # on a Mac: shasum -a 256 -c --
 
 ## Good to know
 
-- The book and the skill were written by running Minimal Studio v0.189.0 (the Mac app and the web build, run against a local Core; Windows, Linux and a release web build were not run). On 2026-12-05 their text was corrected for v0.193.0 without running them again: the book's pictures are v0.189.0's, and the skill marks its changed rules †. The downloads above are the current release, v0.193.0: the release notes of v0.190.0 to v0.193.0 list what changed since.
+- The book and the skill were written by running Minimal Studio v0.189.0 (the Mac app and the web build, run against a local Core; Windows, Linux and a release web build were not run). On 2026-12-05 their text was corrected for v0.193.0 without running them again: the book's pictures are v0.189.0's, and the skill marks its changed rules †. The downloads above are the current release, v0.193.1: the release notes of v0.190.0 to v0.193.1 list what changed since.
 - The agent prefers the Core's MCP door or REST once you have set an access token up for it (in your own MCP client, or a headers file only you can read: it never sees or mints one in the chat), and drives Studio's screen only when it has to. Studio's code editor takes no typed text from automation on the desktop app, so for editing it uses the web build.
 - Codex reads at most 32 KiB of AGENTS.md files in all and cuts the rest without a warning, and this brief is about 30 KB: keep it in a folder of its own, or raise `project_doc_max_bytes` in `~/.codex/config.toml`.
 - To install a Minimal stack first, use the [Minimal Pitstop](https://github.com/littlebitlabs/minimal-pitstop) setup skill.
