@@ -89,6 +89,12 @@ sha256sum -c --ignore-missing SHA256SUMS.txt     # on a Mac: shasum -a 256 -c --
 - [Appendix C. What this edition leaves out](book/appendix-c-what-this-edition-leaves-out.md)
 - [Appendix D. The demo databases](book/appendix-d-the-demo-databases.md)
 
+## From our blog
+
+- [Five backends from an empty database](https://littlebitlabs.github.io/agents-vs-databases/posts/five-backends-from-an-empty-database/)
+- [The cost of the code you never write](https://littlebitlabs.github.io/agents-vs-databases/posts/the-cost-of-code-you-never-write/)
+- [All posts: Agents vs Databases](https://littlebitlabs.github.io/agents-vs-databases/)
+
 ## Good to know
 
 - The book and the skill were written by running Minimal Studio v0.189.0 (the Mac app and the web build, run against a local Core; Windows, Linux and a release web build were not run). On 2026-12-05 their text was corrected for v0.193.0, and on 2026-12-06 for v0.193.1, without running them again: the book's pictures are v0.189.0's, and the skill marks its changed rules †. The downloads above are the current release, v0.193.1: the release notes of v0.190.0 to v0.193.1 list what changed since.
